@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELARA | Premium Luxury Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="stylesheet" href="src/css/cart-wishlist.css">
+    <link rel="stylesheet" href="src/css/home-services.css">
+    <link rel="icon" type="image/svg+xml" href="src/assets/logo.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <img src="src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                    ELARA
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="pages/home-essence.html" class="nav-link">Essence</a></li>
+                    <li><a href="pages/about.html" class="nav-link">About</a></li>
+                    <li><a href="pages/services.html" class="nav-link">Services</a></li>
+                    <li><a href="pages/shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="pages/blog.html" class="nav-link">Journal</a></li>
+                    <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="pages/wishlist.html" class="nav-icon-wrapper wishlist-icon-container">
+                        <i class="ri-heart-line nav-icon"></i>
+                        <span class="badge wishlist-badge">0</span>
+                    </a>
+                    <div class="nav-icon-wrapper profile-dropdown">
+                        <i class="ri-user-line nav-icon"></i>
+                        <div class="dropdown-menu">
+                            <a href="auth/login.html" class="dropdown-item">
+                                <i class="ri-login-circle-line"></i>
+                                <span>Login</span>
+                            </a>
+                            <a href="auth/signup.html" class="dropdown-item">
+                                <i class="ri-user-add-line"></i>
+                                <span>Sign Up</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="auth/user/dashboard.html" class="dropdown-item">
+                                <i class="ri-dashboard-line"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="pages/cart.html" class="nav-icon-wrapper cart-icon-container">
+                        <i class="ri-shopping-bag-line nav-icon"></i>
+                        <span class="badge cart-badge">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+
+            <div class="hero-content">
+                <p class="text-gold"
+                    style="font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;">New
+                    Collection 2026</p>
+                <h1 class="heading-xl">Timeless <br> <span style="font-style: italic;">Elegance</span> & <br> Modern
+                    Luxury.</h1>
+                <p style="margin-bottom: 2.5rem; opacity: 0.8; max-width: 450px;">Discover our curated selection of
+                    premium essentials designed to elevate your everyday lifestyle with sophistication.</p>
+                <div style="display: flex; gap: 1.5rem;">
+                    <a href="pages/shop.html" class="btn btn-primary">Shop Collection</a>
+                    <a href="pages/home-essence.html" class="btn btn-outline">Explore More</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1000&auto=format&fit=crop"
+                    alt="Luxury Product" class="hero-image">
+
+                <div class="glass-card-overlay">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                        <div
+                            style="width: 40px; height: 40px; border-radius: 50%; background: #E7D8C9; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                            JD</div>
+                        <div>
+                            <h4 style="font-size: 0.9rem;">Jane Doe</h4>
+                            <div style="color: #FFD700; font-size: 0.8rem;">★★★★★</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; opacity: 0.9;">"Absolutely stunning quality. The attention to detail
+                        is unmatched."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. Brand Story - Classic Cream -->
+    <section class="section-padding brand-story"
+        style="background:var(--bg-cream); border-top: 1px solid rgba(200, 169, 126, 0.1);">
+        <div class="container">
+            <div class="story-grid">
+                <div class="reveal"
+                    style="position: relative; background: url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?q=80&w=800') center/cover var(--bg-cream); padding: 20px;">
+                    <!-- Blurred Background Glow -->
+                    <div
+                        style="position: absolute; background: var(--bg-cream); top: 10px; left: 10px; right: 10px; bottom: 10px; background: url('https://images.unsplash.com/photo-1551232864-3f0890e580d9?q=80&w=800') center/cover; filter: blur(50px); opacity: 0.6; border-radius: 30px; z-index: 0; transform: scale(1.05);">
+                    </div>
+
+                    <!-- Main Image Container -->
+                    <div class="parallax-wrapper"
+                        style="position: relative; border-radius: 20px; overflow: hidden; height: 500px; box-shadow: var(--shadow-soft); z-index: 1;">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?q=80&w=800" alt="Story"
+                            class="parallax-img" data-speed="0.1" style="width: 100%; height: 120%; object-fit: cover;">
+                    </div>
+                </div>
+                <div class="reveal" style="padding: 2rem;">
+                    <span class="story-eyebrow" style="color: var(--accent-gold); text-transform: uppercase;">Our
+                        Heritage</span>
+                    <h2 class="heading-lg">Crafting Excellence</h2>
+                    <p style="margin-bottom: 2rem; opacity: 0.8; font-size: 1.1rem; line-height: 1.8;">Founded on the
+                        principles of timeless design, ELARA
+                        brings you collections that tell a story. Every piece is a testament to the artisan's touch.</p>
+                    <a href="pages/about.html" class="btn btn-outline"
+                        style="border-color: var(--accent-gold); color: var(--accent-gold);">Discover the Legacy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Counter Section - Pristine White -->
+    <section class="section-padding counter-section reveal"
+        style="background: var(--white); position: relative; z-index: 10;">
+        <div class="container text-center">
+            <h2 class="heading-lg" style="margin-bottom: 4rem;">The Global Standard</h2>
+            <div class="services-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;">
+                <div class="stat-item" style="padding: 2rem; border-right: 1px solid rgba(200, 169, 126, 0.1);">
+                    <div class="stat-number counter" data-target="5000" style="color: var(--accent-gold);">0</div>
+                    <div class="stat-label"
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-top: 1rem;">
+                        Connoisseurs</div>
+                </div>
+                <div class="stat-item" style="padding: 2rem; border-right: 1px solid rgba(200, 169, 126, 0.1);">
+                    <div class="stat-number counter" data-target="25" style="color: var(--accent-gold);">0</div>
+                    <div class="stat-label"
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-top: 1rem;">
+                        Years of Craft</div>
+                </div>
+                <div class="stat-item" style="padding: 2rem; border-right: 1px solid rgba(200, 169, 126, 0.1);">
+                    <div class="stat-number counter" data-target="150" style="color: var(--accent-gold);">0</div>
+                    <div class="stat-label"
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-top: 1rem;">
+                        International Awards</div>
+                </div>
+                <div class="stat-item" style="padding: 2rem;">
+                    <div class="stat-number counter" data-target="100" style="color: var(--accent-gold);">0</div>
+                    <div class="stat-label"
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-top: 1rem;">
+                        Boutiques</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Featured Categories - Silk Theme (Elevated Beige) -->
+    <section class="section-padding" id="categories"
+        style="background: var(--bg-cream); box-shadow: inset 0 20px 40px rgba(0,0,0,0.02); position: relative;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <p class="text-gold" style="text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem;">
+                    Selected Curation</p>
+                <h2 class="heading-lg">The Art of Selection</h2>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card reveal"
+                    style="background: var(--white); border-radius: 4px; box-shadow: 0 15px 35px rgba(58, 47, 42, 0.08);">
+                    <img src="assets/img/skin.jfif" alt="Skin Care" class="category-img">
+                    <div class="category-content"
+                        style="background: linear-gradient(to top, rgba(58,47,42,0.95), transparent);">
+                        <h3 style="color: var(--white);">Skin Care</h3>
+                        <a href="pages/shop.html" class="view-more" style="color: var(--accent-gold);">Explore
+                            &rarr;</a>
+                    </div>
+                </div>
+                <div class="category-card reveal"
+                    style="transition-delay: 0.1s; background: var(--white); border-radius: 4px; box-shadow: 0 15px 35px rgba(58, 47, 42, 0.08);">
+                    <img src="assets/img/jewl.jfif" alt="Jewelry" class="category-img">
+                    <div class="category-content"
+                        style="background: linear-gradient(to top, rgba(58,47,42,0.95), transparent);">
+                        <h3 style="color: var(--white);">High Jewelry</h3>
+                        <a href="pages/shop.html" class="view-more" style="color: var(--accent-gold);">Explore
+                            &rarr;</a>
+                    </div>
+                </div>
+                <div class="category-card reveal"
+                    style="transition-delay: 0.2s; background: var(--white); border-radius: 4px; box-shadow: 0 15px 35px rgba(58, 47, 42, 0.08);">
+                    <img src="assets/img/watchs.jfif" alt="Watches" class="category-img">
+                    <div class="category-content"
+                        style="background: linear-gradient(to top, rgba(58,47,42,0.95), transparent);">
+                        <h3 style="color: var(--white);">Timepieces</h3>
+                        <a href="pages/shop.html" class="view-more" style="color: var(--accent-gold);">Explore
+                            &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Ornamental Circle -->
+        <div
+            style="position: absolute; right: -100px; bottom: -100px; width: 400px; height: 400px; border: 1px solid rgba(200, 169, 126, 0.1); border-radius: 50%; pointer-events: none;">
+        </div>
+    </section>
+
+
+
+    <!-- Innovative Service Section -->
+    <section class="home-services-experience">
+        <div class="container">
+            <div class="home-services-header">
+                <div class="reveal">
+                    <p class="text-gold" style="text-transform: uppercase; letter-spacing: 2px;">The Concierge</p>
+                    <h2 class="heading-lg">Elevated Experiences</h2>
+                </div>
+                <div class="reveal home-services-desc">
+                    <p>Beyond products, ELARA offers a world of dedicated service designed to
+                        manage every detail of your luxury lifestyle.</p>
+                </div>
+            </div>
+
+            <div class="services-interactive-wrapper">
+                <!-- Service 1 -->
+                <div class="service-exp-card reveal" onclick="location.href='pages/global-concierge.html'">
+                    <div class="service-exp-badge"><i class="ri-global-line"></i></div>
+                    <div class="service-exp-bg">
+                        <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1200"
+                            alt="Global Concierge">
+                    </div>
+                    <div class="service-exp-content">
+                        <span class="service-exp-number">01</span>
+                        <h3>Global <br> Concierge</h3>
+                        <p class="service-exp-description">
+                            Our team is available 24/7 across 120+ countries, managing your travel, bookings, and
+                            logistical needs with absolute discretion.
+                        </p>
+                        <span class="service-exp-link">Explore Membership <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-exp-card reveal" style="transition-delay: 0.1s;"
+                    onclick="location.href='pages/bespoke-curation.html'">
+                    <div class="service-exp-badge"><i class="ri-palette-line"></i></div>
+                    <div class="service-exp-bg">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200"
+                            alt="Bespoke Curation">
+                    </div>
+                    <div class="service-exp-content">
+                        <span class="service-exp-number">02</span>
+                        <h3>Bespoke <br> Curation</h3>
+                        <p class="service-exp-description">
+                            Personal styling and expert curation that brings the world's rarest craftsmanship directly
+                            to your private suite or residence.
+                        </p>
+                        <span class="service-exp-link">Start Curation <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-exp-card reveal" style="transition-delay: 0.2s;"
+                    onclick="location.href='pages/vip-circle.html'">
+                    <div class="service-exp-badge"><i class="ri-vip-crown-line"></i></div>
+                    <div class="service-exp-bg">
+                        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200"
+                            alt="VIP Circle">
+                    </div>
+                    <div class="service-exp-content">
+                        <span class="service-exp-number">03</span>
+                        <h3>The VIP <br> Circle</h3>
+                        <p class="service-exp-description">
+                            Exclusive access to heritage archives, secret global events, and private previews of our
+                            most limited future releases.
+                        </p>
+                        <span class="service-exp-link">Inquire Access <i class="ri-arrow-right-line"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Featured Products - Classic Cream with Glow Borders -->
+    <section class="section-padding products" id="products" style="background: var(--bg-cream); position: relative;">
+        <div class="container">
+            <div class="products-section-header">
+                <div class="reveal">
+                    <span class="story-eyebrow" style="color: var(--accent-gold);">Exclusive Items</span>
+                    <h2 class="heading-lg">Featured Collection</h2>
+                </div>
+                <a href="pages/shop.html" class="btn btn-primary">Explore Full Boutique</a>
+            </div>
+
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card reveal tilt-card" data-id="p1" data-name="Timeless Watch" data-price="299.00"
+                    data-image="assets/img/watchs.jfif"
+                    style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);">
+                    <div class="product-image-container" style="border-radius: 8px;">
+                        <img src="assets/img/watchs.jfif" alt="Watch" class="product-img">
+                        <div class="product-overlay">
+                            <div class="action-btn wishlist-btn"><i class="ri-heart-line"></i></div>
+                            <div class="action-btn quick-view-btn"><i class="ri-eye-line"></i></div>
+                            <div class="action-btn add-to-cart-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-info" style="padding-top: 1.5rem;">
+                        <h3 style="font-size: 1.2rem;">Timeless Watch</h3>
+                        <p class="product-price" style="color: var(--accent-gold); font-weight: 600;">$299.00</p>
+                        <button class="add-cart" style="margin-top: 1rem; width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card reveal tilt-card"
+                    style="transition-delay: 0.1s; background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);"
+                    data-id="p2" data-name="Classic Bag" data-price="399.00" data-image="assets/img/bags.jfif">
+                    <div class="product-image-container" style="border-radius: 8px;">
+                        <img src="assets/img/bags.jfif" alt="Bag" class="product-img">
+                        <div class="product-overlay">
+                            <div class="action-btn wishlist-btn"><i class="ri-heart-line"></i></div>
+                            <div class="action-btn quick-view-btn"><i class="ri-eye-line"></i></div>
+                            <div class="action-btn add-to-cart-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-info" style="padding-top: 1.5rem;">
+                        <h3 style="font-size: 1.2rem;">Classic Bag</h3>
+                        <p class="product-price" style="color: var(--accent-gold); font-weight: 600;">$399.00</p>
+                        <button class="add-cart" style="margin-top: 1rem; width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card reveal tilt-card"
+                    style="transition-delay: 0.2s; background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);"
+                    data-id="p3" data-name="Midnight Essence" data-price="120.00" data-image="assets/img/perfume.jfif">
+                    <div class="product-image-container" style="border-radius: 8px;">
+                        <img src="assets/img/perfume.jfif" alt="Perfume" class="product-img">
+                        <div class="product-overlay">
+                            <div class="action-btn wishlist-btn"><i class="ri-heart-line"></i></div>
+                            <div class="action-btn quick-view-btn"><i class="ri-eye-line"></i></div>
+                            <div class="action-btn add-to-cart-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-info" style="padding-top: 1.5rem;">
+                        <h3 style="font-size: 1.2rem;">Midnight Essence</h3>
+                        <p class="product-price" style="color: var(--accent-gold); font-weight: 600;">$120.00</p>
+                        <button class="add-cart" style="margin-top: 1rem; width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card reveal tilt-card"
+                    style="transition-delay: 0.3s; background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-soft);"
+                    data-id="p4" data-name="Radiance Serum" data-price="85.00" data-image="assets/img/skin.jfif">
+                    <div class="product-image-container" style="border-radius: 8px;">
+                        <img src="assets/img/skin.jfif" alt="Serum" class="product-img">
+                        <div class="product-overlay">
+                            <div class="action-btn wishlist-btn"><i class="ri-heart-line"></i></div>
+                            <div class="action-btn quick-view-btn"><i class="ri-eye-line"></i></div>
+                            <div class="action-btn add-to-cart-icon"><i class="ri-shopping-cart-2-line"></i></div>
+                        </div>
+                    </div>
+                    <div class="product-info" style="padding-top: 1.5rem;">
+                        <h3 style="font-size: 1.2rem;">Radiance Serum</h3>
+                        <p class="product-price" style="color: var(--accent-gold); font-weight: 600;">$85.00</p>
+                        <button class="add-cart" style="margin-top: 1rem; width: 100%;">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. Testimonials - Midnight Theme (Deep Glassmorphism) -->
+    <section class="section-padding liquid-bg" style="background: #1a1512; position: relative; overflow: hidden;">
+        <!-- Animated Background Glows -->
+        <div
+            style="position: absolute; top: -10%; left: -5%; width: 40%; height: 60%; background: radial-gradient(circle, rgba(200, 169, 126, 0.08) 0%, transparent 70%); filter: blur(60px);">
+        </div>
+        <div
+            style="position: absolute; bottom: -10%; right: -5%; width: 40%; height: 60%; background: radial-gradient(circle, rgba(200, 169, 126, 0.08) 0%, transparent 70%); filter: blur(60px);">
+        </div>
+
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem; position: relative; z-index: 2;">
+                <p class="story-eyebrow" style="color: var(--accent-gold); text-transform: uppercase;">Voices of
+                    Distinction</p>
+                <h2 class="heading-lg" style="color: var(--white);">Testimonials</h2>
+            </div>
+
+            <div class="testimonial-carousel reveal"
+                style="display: flex; gap: 2.5rem; overflow-x: scroll; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none; position: relative; z-index: 2; padding: 1rem 0;">
+                <div class="glass-panel testimonial-card"
+                    style="padding: 4rem 3rem; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; backdrop-filter: blur(20px);">
+                    <i class="ri-double-quotes-l"
+                        style="font-size: 2.5rem; color: var(--accent-gold); opacity: 0.5;"></i>
+                    <p
+                        style="margin: 2rem 0; font-style: italic; opacity: 0.9; color: var(--white); font-size: 1.1rem; line-height: 1.8;">
+                        "An absolutely transcendent shopping experience. ELARA doesn't just sell luxury; they curate a
+                        lifestyle of pure elegance."</p>
+                    <h4 style="color: var(--white); font-size: 1.2rem;">Sophia Laurent</h4>
+                    <span
+                        style="opacity: 0.5; color: var(--white); letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase;">Paris,
+                        France</span>
+                </div>
+                <div class="glass-panel testimonial-card"
+                    style="padding: 4rem 3rem; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; backdrop-filter: blur(20px);">
+                    <i class="ri-double-quotes-l"
+                        style="font-size: 2.5rem; color: var(--accent-gold); opacity: 0.5;"></i>
+                    <p
+                        style="margin: 2rem 0; font-style: italic; opacity: 0.9; color: var(--white); font-size: 1.1rem; line-height: 1.8;">
+                        "The attention to detail in their bespoke curation is unparalleled. Every interaction feels like
+                        a private audience."</p>
+                    <h4 style="color: var(--white); font-size: 1.2rem;">James Caldwell</h4>
+                    <span
+                        style="opacity: 0.5; color: var(--white); letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase;">London,
+                        UK</span>
+                </div>
+                <div class="glass-panel testimonial-card"
+                    style="padding: 4rem 3rem; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; backdrop-filter: blur(20px);">
+                    <i class="ri-double-quotes-l"
+                        style="font-size: 2.5rem; color: var(--accent-gold); opacity: 0.5;"></i>
+                    <p
+                        style="margin: 2rem 0; font-style: italic; opacity: 0.9; color: var(--white); font-size: 1.1rem; line-height: 1.8;">
+                        "ELARA represents the pinnacle of digital craftsmanship. A truly seamless and beautiful
+                        interface for high-end luxury."</p>
+                    <h4 style="color: var(--white); font-size: 1.2rem;">Elena Rodriguez</h4>
+                    <span
+                        style="opacity: 0.5; color: var(--white); letter-spacing: 2px; font-size: 0.75rem; text-transform: uppercase;">Madrid,
+                        Spain</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Innovative Contact Section -->
+    <section class="section-padding contact-home">
+        <div class="container">
+            <!-- Left Side: Visual Experience -->
+            <div class="contact-visual reveal">
+                <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2000&auto=format&fit=crop"
+                    alt="Luxury Boutique" class="contact-visual-img">
+                <div class="contact-glass-card">
+                    <span class="story-eyebrow">Experience ELARA</span>
+                    <h2>Let’s Connect</h2>
+                    <p>Our concierge team is dedicated to providing you with the ultimate luxury experience. Reach out
+                        today.</p>
+                    <div class="contact-info-icons">
+                        <div class="info-icon-item">
+                            <i class="ri-mail-line"></i>
+                            <span>Email</span>
+                        </div>
+                        <div class="info-icon-item">
+                            <i class="ri-phone-line"></i>
+                            <span>Call</span>
+                        </div>
+                        <div class="info-icon-item">
+                            <i class="ri-map-pin-line"></i>
+                            <span>Visit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Interactive Contact Card -->
+            <div class="contact-interactive reveal" style="transition-delay: 0.2s;">
+                <div class="contact-mini-form">
+                    <div class="sparkle-container">
+                        <i class="ri-sparkling-fill"></i>
+                    </div>
+
+                    <h3>The Concierge</h3>
+                    <p>Briefly share your inquiry and we will be with you shortly.</p>
+
+                    <div class="mini-form-fields">
+                        <div class="input-group">
+                            <input type="text" placeholder=" " id="contact-name" class="input-animated" required>
+                            <label for="contact-name" class="label-animated">FullName</label>
+                        </div>
+
+                        <div class="input-group">
+                            <input type="email" placeholder=" " id="contact-email" class="input-animated" required>
+                            <label for="contact-email" class="label-animated">Email Address</label>
+                        </div>
+
+                        <div class="input-group">
+                            <textarea placeholder=" " id="contact-message" class="input-animated" rows="1"
+                                style="resize: none;"></textarea>
+                            <label for="contact-message" class="label-animated">Inquiry</label>
+                        </div>
+                    </div>
+
+                    <div class="contact-divider"></div>
+
+                    <a href="pages/contact.html" class="btn btn-primary contact-cta">Contact Concierge</a>
+
+                    <div class="contact-trust">
+                        <i class="ri-checkbox-circle-line text-gold"></i>
+                        <span>We respond within 24 hours</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- 7. Innovative Footer -->
+    <footer class="footer-premium">
+        <!-- Footer Wave -->
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="display: block;">
+            <path
+                d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+
+        <!-- Floating Back to Top -->
+        <button class="back-to-top" id="backToTop" title="Back to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+
+
+        <!-- Middle Footer: Main Links & Brand -->
+        <div class="footer-main">
+            <!-- Floating Background Elements -->
+            <div class="footer-bg-glow"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(200, 169, 126, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(200, 169, 126, 0.05) 0%, transparent 50%); z-index: -1; pointer-events: none; animation: pulseGlow 10s ease-in-out infinite alternate;">
+            </div>
+            <div class="footer-bg-text"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); z-index: -1; pointer-events: none; text-transform: uppercase; letter-spacing: 5vw; font-family: var(--font-heading); white-space: nowrap; user-select: none;">
+                ELARA
+            </div>
+
+            <div class="container footer-grid-new">
+                <div class="footer-brand-new reveal">
+                    <a href="index.html" class="logo-footer logo">
+                        <img src="src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                        ELARA
+                    </a>
+                    <p class="brand-bio">
+                        Curating the world's finest collections. Since 2010, we've defined luxury through the lens of
+                        craftsmanship and soul.
+                    </p>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle-btn" style="--i: 1;"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 2;"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 3;"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 4;"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.1s;">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-nav">
+                        <li><a href="#" class="footer-nav-link">New Arrivals</a></li>
+                        <li><a href="#" class="footer-nav-link">High Jewelry</a></li>
+                        <li><a href="#" class="footer-nav-link">Timeless Timepieces</a></li>
+                        <li><a href="#" class="footer-nav-link">The Essence</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.2s;">
+                    <h4 class="footer-title">Experience</h4>
+                    <ul class="footer-nav">
+                        <li><a href="pages/about.html" class="footer-nav-link">Our Heritage</a></li>
+                        <li><a href="pages/services.html" class="footer-nav-link">Concierge Services</a></li>
+                        <li><a href="pages/blog.html" class="footer-nav-link">The Journal</a></li>
+                        <li><a href="pages/contact.html" class="footer-nav-link">Visit Boutique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.3s;">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <i class="ri-map-pin-line"></i>
+                            <span>Avenue Montaigne, Paris</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-mail-line"></i>
+                            <span>concierge@elara.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-phone-line"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Footer: Legal & Copyright -->
+        <div class="footer-bottom-new">
+            <div class="container flex-footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 ELARA. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="src/js/store.js"></script>
+    <script src="src/js/main.js"></script>
+    <script>
+        // Inline Hero Reveal for immediate effect
+        window.addEventListener("load", () => {
+            const h1 = document.getElementById("heroTitle");
+            const p = document.getElementById("heroText");
+            if (h1) {
+                h1.style.opacity = "1";
+                h1.style.transform = "translateY(0)";
+                h1.style.transition = "all 1s ease";
+            }
+            if (p) {
+                p.style.opacity = "1";
+                p.style.transform = "translateY(0)";
+                p.style.transition = "all 1s ease 0.3s";
+            }
+        });
+    </script>
+</body>
+
+</html>

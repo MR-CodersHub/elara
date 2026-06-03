@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About ELARA | The Story of Timeless Elegance</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="../src/css/style.css">
+    <!-- About Page Specific Styles -->
+    <link rel="stylesheet" href="../src/css/about.css">
+    <link rel="stylesheet" href="../src/css/cart-wishlist.css">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/logo.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header header-transparent-light" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="../index.html" class="logo">
+                    <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                    ELARA
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="home-essence.html" class="nav-link">Essence</a></li>
+                    <li><a href="about.html" class="nav-link active">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="blog.html" class="nav-link">Journal</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="wishlist.html" class="nav-icon-wrapper wishlist-icon-container">
+                        <i class="ri-heart-line nav-icon"></i>
+                        <span class="badge wishlist-badge">0</span>
+                    </a>
+                    <div class="nav-icon-wrapper profile-dropdown">
+                        <i class="ri-user-line nav-icon"></i>
+                        <div class="dropdown-menu">
+                            <a href="../auth/login.html" class="dropdown-item">
+                                <i class="ri-login-circle-line"></i>
+                                <span>Login</span>
+                            </a>
+                            <a href="../auth/signup.html" class="dropdown-item">
+                                <i class="ri-user-add-line"></i>
+                                <span>Sign Up</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../auth/user/dashboard.html" class="dropdown-item">
+                                <i class="ri-dashboard-line"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="cart.html" class="nav-icon-wrapper cart-icon-container">
+                        <i class="ri-shopping-bag-line nav-icon"></i>
+                        <span class="badge cart-badge">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2️⃣ Hero Section (Full Cinematic Experience) -->
+    <section class="about-hero">
+        <div class="hero-video-container">
+            <!-- Using a cinematic Unsplash image as fallback for video -->
+            <img src="../assets/img/service.jpg"
+                alt="Luxury Background">
+        </div>
+        <div class="content">
+            <h1 class="hero-title">
+                <span>Crafting Timeless Elegance</span>
+                <div class="underline"></div>
+            </h1>
+            <p class="hero-subtext">A Legacy of Sophistication & Vision</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- About Website Section (Innovative UI/UX) -->
+    <section class="about-website reveal-on-scroll">
+        <div class="container">
+            <div class="about-web-split">
+                <div class="about-web-visual parallax-hover">
+                    <div class="image-reveal-container">
+                        <img src="../assets/img/about11.jpg"
+                            alt="Website Experience" loading="lazy" class="about-web-img">
+                        <div class="accent-glow"></div>
+                    </div>
+                </div>
+                <div class="about-web-content">
+                    <div class="stagger-reveal">
+                        <span class="story-eyebrow">Digital Experience</span>
+                        <h2 class="heading-lg">About the ELARA Website</h2>
+                        <p class="premium-text">
+                            The ELARA website is crafted as a seamless digital extension of our luxury philosophy.
+                            Every layout, animation, and interaction is designed to deliver an immersive editorial
+                            shopping experience.
+                        </p>
+                        <div class="about-web-feature-cards">
+                            <div class="web-feature-card" style="--card-index: 1;">
+                                <div class="card-icon"><i class="ri-layout-4-line"></i></div>
+                                <div class="card-text">
+                                    <h4>Editorial Layout</h4>
+                                    <span>High-fidelity design rhythm</span>
+                                </div>
+                            </div>
+                            <div class="web-feature-card" style="--card-index: 2;">
+                                <div class="card-icon"><i class="ri-flashlight-line"></i></div>
+                                <div class="card-text">
+                                    <h4>Performance UI</h4>
+                                    <span>Smooth, lightweight motion</span>
+                                </div>
+                            </div>
+                            <div class="web-feature-card" style="--card-index: 3;">
+                                <div class="card-icon"><i class="ri-smartphone-line"></i></div>
+                                <div class="card-text">
+                                    <h4>Responsive Core</h4>
+                                    <span>Flawless across all devices</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4️⃣ Mission & Vision – Animated Card Reveal -->
+    <section class="mission-vision">
+        <!-- Decorative background blobs -->
+        <div class="mv-bg-blob mv-blob-1"></div>
+        <div class="mv-bg-blob mv-blob-2"></div>
+        <div class="container">
+            <div class="mv-section-header">
+                <span class="mv-eyebrow">Our Philosophy</span>
+                <h2 class="heading-lg mv-heading">The ELARA<br><em>Philosophy</em></h2>
+                <div class="mv-gold-line"></div>
+            </div>
+            <div class="mv-grid">
+                <div class="glass-card mv-card-vision">
+                    <div class="mv-card-number">01</div>
+                    <div class="glass-card-inner">
+                        <div class="mv-icon-wrapper">
+                            <i class="ri-eye-line mv-icon"></i>
+                        </div>
+                        <h3 class="mv-card-title">Our Vision</h3>
+                        <div class="mv-card-divider"></div>
+                        <p class="mv-card-text">To redefine the global standard of modern luxury, making high-end design accessible to those who value the story behind the product.</p>
+                        <div class="mv-quote-mark">"</div>
+                    </div>
+                </div>
+                <div class="glass-card mv-card-mission">
+                    <div class="mv-card-number">02</div>
+                    <div class="glass-card-inner">
+                        <div class="mv-icon-wrapper">
+                            <i class="ri-compass-3-line mv-icon"></i>
+                        </div>
+                        <h3 class="mv-card-title">Our Mission</h3>
+                        <div class="mv-card-divider"></div>
+                        <p class="mv-card-text">To curate a collection that brings joy and sophistication to everyday life, while maintaining an unwavering commitment to ethical production.</p>
+                        <div class="mv-quote-mark">"</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Mobile-only values strip -->
+            <div class="mv-values-strip">
+                <div class="mv-value-pill"><i class="ri-leaf-line"></i> Ethical</div>
+                <div class="mv-value-pill"><i class="ri-star-line"></i> Excellence</div>
+                <div class="mv-value-pill"><i class="ri-heart-line"></i> Soul</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5️⃣ Timeline – Premium Interactive Timeline -->
+    <section class="luxury-timeline">
+        <div class="container">
+            <div class="text-center">
+                <span class="story-eyebrow">The Journey</span>
+                <h2 class="heading-lg">Our Milestones</h2>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <div class="timeline-item-new">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2010</span>
+                        <h3>The Genesis</h3>
+                        <p>ELARA was founded in a small studio, driven by a passion for minimalist design and
+                            high-quality materials.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item-new">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2015</span>
+                        <h3>Flagship Launch</h3>
+                        <p>Opened our first editorial flagship store, setting a new benchmark for immersive retail
+                            experiences.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item-new">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2020</span>
+                        <h3>Global Expansion</h3>
+                        <p>Expanded our reach to over 50 countries, bringing the ELARA aesthetic to a worldwide
+                            audience.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item-new">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-year">2026</span>
+                        <h3>Future Heritage</h3>
+                        <p>Launching our most ambitious collection yet, merging digital innovation with timeless
+                            craftsmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6️⃣ Team Section – Innovative UI/UX Animated Showcase -->
+    <section class="team-showcase-new reveal-on-scroll">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <span class="story-eyebrow" style="color: var(--accent-gold)">Curators of Elegance</span>
+                <h2 class="heading-lg">Meet the Visionaries</h2>
+            </div>
+            <div class="team-grid-new">
+                <div class="team-card-premium" style="--member-delay: 0.1s;">
+                    <div class="profile-container">
+                        <div class="gold-ring-animated"></div>
+                        <div class="image-outer">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
+                                alt="Sarah James" loading="lazy">
+                        </div>
+                        <div class="hover-info">
+                            <h3 class="member-name">Sarah James</h3>
+                            <p class="member-role">Founder & CEO</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card-premium" style="--member-delay: 0.2s;">
+                    <div class="profile-container">
+                        <div class="gold-ring-animated"></div>
+                        <div class="image-outer">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop"
+                                alt="Michael Chen" loading="lazy">
+                        </div>
+                        <div class="hover-info">
+                            <h3 class="member-name">Michael Chen</h3>
+                            <p class="member-role">Head of Design</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-card-premium" style="--member-delay: 0.3s;">
+                    <div class="profile-container">
+                        <div class="gold-ring-animated"></div>
+                        <div class="image-outer">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop"
+                                alt="Emma Wilson" loading="lazy">
+                        </div>
+                        <div class="hover-info">
+                            <h3 class="member-name">Emma Wilson</h3>
+                            <p class="member-role">Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7️⃣ Core Values Section -->
+    <section class="core-values">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <h2 class="heading-lg" style="color: white">The Values That Define Us</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="ri-medal-line value-icon"></i>
+                    <h3>Quality</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">Uncompromising attention to detail in every fiber and
+                        finish.</p>
+                </div>
+                <div class="value-card">
+                    <i class="ri-leaf-line value-icon"></i>
+                    <h3>Sustainability</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">Responsibly sourced materials for a better future.</p>
+                </div>
+                <div class="value-card">
+                    <i class="ri-heart-line value-icon"></i>
+                    <h3>Craft</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">Honoring the human touch in an automated world.</p>
+                </div>
+                <div class="value-card">
+                    <i class="ri-lightbulb-line value-icon"></i>
+                    <h3>Vision</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">Pioneering aesthetics that stand the test of time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8️⃣ Luxury Statistics Section -->
+    <section class="luxury-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2 data-count="50">50+</h2>
+                    <p class="stat-label">Countries Reached</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-count="1">1M+</h2>
+                    <p class="stat-label">Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-count="15">15</h2>
+                    <p class="stat-label">Years of Mastery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <!-- Footer Wave -->
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="display: block;">
+            <path
+                d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+
+        <!-- Floating Back to Top -->
+        <button class="back-to-top" id="backToTop" title="Back to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+
+        <!-- Middle Footer: Main Links & Brand -->
+        <div class="footer-main">
+            <!-- Floating Background Elements -->
+            <div class="footer-bg-glow"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(200, 169, 126, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(200, 169, 126, 0.05) 0%, transparent 50%); z-index: -1; pointer-events: none; animation: pulseGlow 10s ease-in-out infinite alternate;">
+            </div>
+            <div class="footer-bg-text"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); z-index: -1; pointer-events: none; text-transform: uppercase; letter-spacing: 5vw; font-family: var(--font-heading); white-space: nowrap; user-select: none;">
+                ELARA
+            </div>
+
+            <div class="container footer-grid-new">
+                <div class="footer-brand-new reveal">
+                    <a href="../index.html" class="logo-footer logo">
+                        <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                        ELARA
+                    </a>
+                    <p class="brand-bio">
+                        Curating the world's finest collections. Since 2010, we've defined luxury through the lens of
+                        craftsmanship and soul.
+                    </p>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle-btn" style="--i: 1;"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 2;"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 3;"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 4;"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.1s;">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-nav">
+                        <li><a href="shop.html" class="footer-nav-link">New Arrivals</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">High Jewelry</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">Timeless Timepieces</a></li>
+                        <li><a href="home-essence.html" class="footer-nav-link">The Essence</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.2s;">
+                    <h4 class="footer-title">Experience</h4>
+                    <ul class="footer-nav">
+                        <li><a href="about.html" class="footer-nav-link">Our Heritage</a></li>
+                        <li><a href="services.html" class="footer-nav-link">Concierge Services</a></li>
+                        <li><a href="blog.html" class="footer-nav-link">The Journal</a></li>
+                        <li><a href="contact.html" class="footer-nav-link">Visit Boutique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.3s;">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <i class="ri-map-pin-line"></i>
+                            <span>Avenue Montaigne, Paris</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-mail-line"></i>
+                            <span>concierge@elara.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-phone-line"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Footer: Legal & Copyright -->
+        <div class="footer-bottom-new">
+            <div class="container flex-footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 ELARA. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../src/js/store.js"></script>
+    <script src="../src/js/main.js"></script>
+    <script src="../src/js/about.js"></script>
+</body>
+
+</html>

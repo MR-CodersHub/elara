@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELARA | Welcome Back to Elegance</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Access your ELARA account. Experience the finest luxury fashion collection tailored for you.">
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/logo.svg">
+    <style>
+        :root {
+            --primary-gold: #C8A97E;
+            --deep-charcoal: #1A1A1A;
+            --warm-cream: #F8F5F2;
+            --glass-white: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #3A2F2A;
+            --transition-premium: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        [data-theme="dark"] {
+            --warm-cream: #0F0F0F;
+            --text-main: #F8F5F2;
+            --glass-white: rgba(26, 26, 26, 0.85);
+            --glass-border: rgba(200, 169, 126, 0.2);
+            --glass-bg-blur: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--warm-cream);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: var(--transition-premium);
+        }
+
+        /* --- Full Screen Background --- */
+        .page-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            filter: brightness(0.6) grayscale(20%);
+            transition: transform 10s linear;
+        }
+
+        .page-bg.zoomed {
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.8) 0%,
+                    rgba(200, 169, 126, 0.1) 50%,
+                    rgba(26, 26, 26, 0.8) 100%);
+            animation: gradientShift 15s ease infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 0.9;
+            }
+        }
+
+        /* --- Floating Card --- */
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            position: relative;
+            z-index: 10;
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: cardEntrance 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            transition: var(--transition-premium);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 5px;
+            transition: var(--transition-premium);
+        }
+
+        .logo-text:hover {
+            color: var(--primary-gold);
+            letter-spacing: 8px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .auth-header p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Form Elements --- */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.8rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-premium);
+        }
+
+        [data-theme="dark"] .input-field {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-label {
+            position: absolute;
+            top: 0.8rem;
+            left: 0;
+            font-size: 0.95rem;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: var(--transition-premium);
+        }
+
+        .input-field:focus~.input-label,
+        .input-field:not(:placeholder-shown)~.input-label {
+            top: -15px;
+            font-size: 0.75rem;
+            color: var(--primary-gold);
+            opacity: 1;
+        }
+
+        .input-underline {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition-premium);
+            transform: translateX(-50%);
+        }
+
+        .input-field:focus~.input-underline {
+            width: 100%;
+            box-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 0;
+            top: 0.8rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: var(--transition-premium);
+        }
+
+        .toggle-password:hover {
+            opacity: 1;
+            color: var(--primary-gold);
+        }
+
+        /* --- Password Strength --- */
+        .strength-meter {
+            height: 3px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            margin-top: 0.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            transition: var(--transition-premium);
+        }
+
+        /* --- Caps Lock Warning --- */
+        .caps-warning {
+            color: #d94343;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Actions --- */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 16px;
+            height: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-premium);
+        }
+
+        [data-theme="dark"] .custom-checkbox {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .checkbox-group input:checked+.custom-checkbox {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        .checkbox-group input:checked+.custom-checkbox::after {
+            content: '\eb7b';
+            font-family: 'remixicon';
+            color: white;
+            font-size: 10px;
+        }
+
+        .forgot-link {
+            text-decoration: none;
+            color: var(--primary-gold);
+            transition: var(--transition-premium);
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Submit Button --- */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--deep-charcoal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-premium);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        [data-theme="dark"] .submit-btn {
+            background: var(--primary-gold);
+            color: var(--deep-charcoal);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .loader {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid white;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Social Logins --- */
+        .social-logins {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.2rem;
+            opacity: 0.3;
+            font-size: 0.75rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--text-main);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-premium);
+            background: white;
+            color: var(--deep-charcoal);
+            font-size: 1.1rem;
+        }
+
+        [data-theme="dark"] .social-btn {
+            background: #2a2a2a;
+            color: white;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(200, 169, 126, 0.2);
+        }
+
+        /* --- Footer --- */
+        .auth-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        .auth-footer a {
+            color: var(--text-main);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-premium);
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* --- Top Actions --- */
+        .top-actions {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--glass-white);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-premium);
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .action-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+            color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(200, 169, 126, 0.4);
+        }
+
+        .action-icon i {
+            font-size: 1.2rem;
+        }
+
+        /* Tooltip */
+        .action-icon::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            padding: 5px 10px;
+            background: var(--deep-charcoal);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-premium);
+        }
+
+        .action-icon:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- Error Messages --- */
+        .error-message {
+            color: #d94343;
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
+            display: none;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 480px) {
+            .auth-card {
+                max-width: 90%;
+                padding: 2.5rem;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- Top Actions -->
+    <div class="top-actions">
+        <a href="../index.html" class="action-icon" data-tooltip="Back to Home" aria-label="Home">
+            <i class="ri-home-line"></i>
+        </a>
+        <div class="action-icon" id="themeToggle" data-tooltip="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="ri-moon-line"></i>
+        </div>
+    </div>
+
+    <!-- Background -->
+    <div class="page-bg" id="pageBg">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="auth-card" id="loginCard">
+        <a href="../index.html" class="brand-logo">
+            <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+            <span class="logo-text">ELARA</span>
+        </a>
+
+        <div class="auth-header">
+            <h1>Welcome Back to Elegance</h1>
+            <p>Sign in to your private collection</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+            <!-- Email Input -->
+            <div class="form-group">
+                <input type="email" id="email" class="input-field" placeholder=" " required autocomplete="email">
+                <label for="email" class="input-label">Email Address</label>
+                <div class="input-underline"></div>
+                <div class="error-message" id="emailError">Please enter a valid luxury email address.</div>
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group">
+                <input type="password" id="password" class="input-field" placeholder=" " required
+                    autocomplete="current-password">
+                <label for="password" class="input-label">Password</label>
+                <div class="input-underline"></div>
+                <i class="ri-eye-line toggle-password" id="togglePassword"></i>
+
+                <!-- Password Strength -->
+                <div class="strength-meter" id="strengthMeter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+
+                <!-- Caps Lock Warning -->
+                <div class="caps-warning" id="capsWarning">
+                    <i class="ri-error-warning-line"></i> Caps Lock is ON
+                </div>
+
+                <div class="error-message" id="passwordError">Password must be at least 8 characters.</div>
+            </div>
+
+            <div class="form-actions">
+                <label class="checkbox-group">
+                    <input type="checkbox" id="rememberMe">
+                    <span class="custom-checkbox"></span>
+                    Remember me
+                </label>
+                <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText">Sign In</span>
+                <div class="loader" id="btnLoader"></div>
+            </button>
+        </form>
+
+        <!-- Social Login -->
+        <div class="social-logins">
+            <div class="divider">Or continued with</div>
+            <div class="social-buttons">
+                <div class="social-btn" title="Sign in with Google" aria-label="Google">
+                    <i class="ri-google-fill"></i>
+                </div>
+                <div class="social-btn" title="Sign in with Apple" aria-label="Apple">
+                    <i class="ri-apple-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="signup.html">Join the Club</a>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="successOverlay"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--glass-white); backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; opacity: 0; transition: opacity 0.5s ease;">
+        <i class="ri-checkbox-circle-fill"
+            style="font-size: 5rem; color: var(--primary-gold); margin-bottom: 2rem;"></i>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Access Granted</h2>
+        <p style="opacity: 0.7; margin-top: 1rem;">Redirecting to your dashboard...</p>
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthBar = document.getElementById('strengthBar');
+        const capsWarning = document.getElementById('capsWarning');
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const pageBg = document.getElementById('pageBg');
+        const successOverlay = document.getElementById('successOverlay');
+
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check session/localStorage
+            if (localStorage.getItem('userSession')) {
+                emailInput.value = JSON.parse(localStorage.getItem('userSession')).email || '';
+            }
+
+            // Background Animation
+            setTimeout(() => {
+                pageBg.classList.add('zoomed');
+            }, 100);
+
+            // Dark Mode Preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                // toggleTheme(); // Uncomment if you want auto-dark
+            }
+        });
+
+        // --- Theme Toggle ---
+        themeToggle.addEventListener('click', toggleTheme);
+
+        function toggleTheme() {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'light' ? 'ri-moon-line' : 'ri-sun-line';
+            themeToggle.setAttribute('data-tooltip', newTheme === 'light' ? 'Toggle Dark Mode' : 'Toggle Light Mode');
+        }
+
+        // --- Password Visibility ---
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.className = type === 'password' ? 'ri-eye-line toggle-password' : 'ri-eye-off-line toggle-password';
+        });
+
+        // --- Real-time Validation & Password Strength ---
+        emailInput.addEventListener('input', () => {
+            document.getElementById('emailError').style.display = 'none';
+        });
+
+        passwordInput.addEventListener('input', (e) => {
+            document.getElementById('passwordError').style.display = 'none';
+            checkPasswordStrength(e.target.value);
+        });
+
+        function checkPasswordStrength(password) {
+            if (password.length > 0) {
+                strengthMeter.style.display = 'block';
+                let strength = 0;
+                if (password.length > 5) strength += 33;
+                if (password.match(/[A-Z]/)) strength += 33;
+                if (password.match(/[0-9]/) || password.match(/[^A-Za-z0-9]/)) strength += 34;
+
+                strengthBar.style.width = strength + '%';
+
+                if (strength <= 33) {
+                    strengthBar.style.background = '#d94343';
+                } else if (strength <= 66) {
+                    strengthBar.style.background = '#d9a343';
+                } else {
+                    strengthBar.style.background = '#C8A97E';
+                }
+            } else {
+                strengthMeter.style.display = 'none';
+            }
+        }
+
+        // --- Caps Lock Warning ---
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.getModifierState('CapsLock')) {
+                capsWarning.style.display = 'flex';
+            } else {
+                capsWarning.style.display = 'none';
+            }
+        });
+
+        // --- Form Submission ---
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validate
+            let isValid = true;
+            if (!validateEmail(emailInput.value)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            if (passwordInput.value.length < 8) {
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!isValid) return;
+
+            // Loading State
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+
+            // Simulate API Call
+            try {
+                await simulateLoginAPI(emailInput.value, passwordInput.value);
+
+                // Success
+                showSuccess();
+            } catch (error) {
+                // Handle error
+                submitBtn.disabled = false;
+                btnText.style.display = 'block';
+                btnLoader.style.display = 'none';
+                alert('Authentication failed. Please check your credentials.');
+            }
+        });
+
+        function validateEmail(email) {
+            return String(email)
+                .toLowerCase()
+                .match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+        }
+
+        function simulateLoginAPI(email, password) {
+            return new Promise((resolve, reject) => {
+                setTimeout(() => {
+                    // Store in localStorage for simulation
+                    if (document.getElementById('rememberMe').checked) {
+                        localStorage.setItem('userSession', JSON.stringify({ email, timestamp: Date.now() }));
+                    }
+                    resolve({ status: 'success', user: { email } });
+                }, 2000);
+            });
+        }
+
+        // --- Mouse Parallax Effect ---
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+
+            // Move background slightly
+            pageBg.style.transform = `scale(1.1) translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+
+            // Tilt card slightly
+            const card = document.getElementById('loginCard');
+            const rotateX = mouseY * -10;
+            const rotateY = mouseX * 10;
+            card.style.transform = `translateY(0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        // Add perspective to body for card tilt
+        body.style.perspective = '1000px';
+
+        function showSuccess() {
+            successOverlay.style.display = 'flex';
+            setTimeout(() => {
+                successOverlay.style.opacity = '1';
+                setTimeout(() => {
+                    window.location.href = 'user/dashboard.html';
+                }, 1500);
+            }, 50);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Details | ELARA</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../src/css/style.css">
+    <link rel="stylesheet" href="../src/css/services.css">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/logo.svg">
+    <style>
+        /* Innovative Detail Hero */
+        .detail-hero {
+            height: 90vh;
+            width: 100%;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .detail-hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .detail-hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            transition: transform 0.5s ease-out;
+            will-change: transform;
+        }
+
+        .detail-hero-content {
+            position: relative;
+            z-index: 5;
+            padding-top: 100px;
+        }
+
+        .reveal-mask {
+            overflow: hidden;
+            display: block;
+        }
+
+        .reveal-mask span {
+            display: block;
+            transform: translateY(110%);
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .detail-hero.active .reveal-mask span {
+            transform: translateY(0);
+        }
+
+        .detail-badge-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease 1s;
+        }
+
+        .detail-hero.active .detail-badge-group {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-badge-mini {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-scroll-invite {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            color: white;
+            opacity: 0.6;
+            text-align: center;
+        }
+
+        .mouse-cursor-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(200, 169, 126, 0.15) 0%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .service-details-header {
+            padding: 8rem 0;
+            background: var(--bg-cream);
+            text-align: center;
+        }
+
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .accordion-header:hover {
+            color: var(--accent-gold);
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            padding-top: 0;
+            max-height: 200px;
+            /* Approximate max height */
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid transparent;
+            transition: var(--transition-smooth);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-family: var(--font-heading);
+            color: var(--text-brown);
+            margin: 1rem 0;
+        }
+
+        .price span {
+            font-size: 1rem;
+            font-family: var(--font-body);
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header header-transparent-light" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="../index.html" class="logo">
+                    <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                    ELARA
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="home-essence.html" class="nav-link">Essence</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link active">Services</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="blog.html" class="nav-link">Journal</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="wishlist.html" class="nav-icon-wrapper wishlist-icon-container">
+                        <i class="ri-heart-line nav-icon"></i>
+                        <span class="badge wishlist-badge">0</span>
+                    </a>
+                    <a href="../auth/login.html" class="nav-icon-wrapper"><i class="ri-user-line nav-icon"></i></a>
+                    <a href="cart.html" class="nav-icon-wrapper cart-icon-container">
+                        <i class="ri-shopping-bag-line nav-icon"></i>
+                        <span class="badge cart-badge">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Innovative Detail Hero -->
+    <section class="detail-hero reveal" id="serviceDetailHero">
+        <div class="detail-hero-bg">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=2000&auto=format&fit=crop"
+                alt="Service Detail" id="heroDetailImg">
+            <div class="mouse-cursor-gradient" id="cursorGradient"></div>
+        </div>
+
+        <div class="container">
+            <div class="detail-hero-content">
+                <span class="reveal-mask"><span class="story-eyebrow"
+                        style="color: var(--accent-gold); margin-bottom: 1.5rem;">The Signature Edition</span></span>
+                <h1 class="heading-xl" style="color: white; margin-bottom: 2rem;">
+                    <span class="reveal-mask"><span>Global Concierge</span></span>
+                    <span class="reveal-mask" style="font-style: italic; font-weight: 300;"><span>By ELARA
+                            Private</span></span>
+                </h1>
+                <p class="premium-text" style="max-width: 500px; color: rgba(255,255,255,0.7); line-height: 1.8;">
+                    Step into a world where time is our most precious commodity, and excellence is the only standard.
+                    Our Global Concierge service is the ultimate expression of luxury management.
+                </p>
+                <div class="detail-badge-group">
+                    <div class="glass-badge-mini"><i class="ri-shield-user-line"></i> Dedicated Expert</div>
+                    <div class="glass-badge-mini"><i class="ri-global-line"></i> 120+ Countries</div>
+                    <div class="glass-badge-mini"><i class="ri-vip-crown-line"></i> Priority Access</div>
+                </div>
+                <div style="margin-top: 4rem;">
+                    <a href="contact.html" class="btn btn-primary"
+                        style="background: white; color: var(--text-brown); border-color: white;">Inquire for
+                        Service</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll-invite">
+            <p style="font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;">Explore Packages</p>
+            <div class="scroll-mouse" style="border-color: white; margin: 10px auto;">
+                <div class="scroll-wheel" style="background: white;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem;">
+                <div>
+                    <h2 class="heading-lg">Tailored For You</h2>
+                    <p style="opacity: 0.8; margin-bottom: 2rem;">Our Global Concierge service bridges the gap between
+                        digital convenience and personal touch. Whether you are looking for a rare vintage piece or need
+                        styling advice for an upcoming gala, our experts are at your disposal 24/7.</p>
+                    <ul style="list-style: disc; margin-left: 1.5rem; opacity: 0.8; line-height: 2;">
+                        <li>Personal Styling Sessions via Video Call</li>
+                        <li>Sourcing of Rare & Limited Edition Items</li>
+                        <li>Gift Planning & Management</li>
+                        <li>Travel Wardrobe Packing</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961d289?q=80&w=800&auto=format&fit=crop"
+                        style="border-radius: 10px; box-shadow: var(--shadow-soft);" alt="Concierge">
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="text-center" style="margin-top: 6rem;">
+                <h2 class="heading-lg">Membership Plans</h2>
+                <p style="opacity: 0.7;">Choose the level of service that suits your lifestyle.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Plan 1 -->
+                <div class="pricing-card">
+                    <h3>Silver</h3>
+                    <div class="price">$199<span>/mo</span></div>
+                    <ul style="margin-bottom: 2rem; opacity: 0.8; line-height: 2;">
+                        <li>Email Support within 24h</li>
+                        <li>Monthly Styling Newsletter</li>
+                        <li>Waitlist Priority</li>
+                        <li style="opacity: 0.3; text-decoration: line-through;">Sourcing Service</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+                </div>
+
+                <!-- Plan 2 -->
+                <div class="pricing-card" style="border-color: var(--accent-gold); transform: scale(1.05);">
+                    <div
+                        style="background: var(--accent-gold); color: white; padding: 0.2rem 1rem; border-radius: 20px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem;">
+                        Most Popular</div>
+                    <h3>Gold</h3>
+                    <div class="price">$499<span>/mo</span></div>
+                    <ul style="margin-bottom: 2rem; opacity: 0.8; line-height: 2;">
+                        <li>Priority Chat Support</li>
+                        <li>Quarterly Video Session</li>
+                        <li>Waitlist Priority +</li>
+                        <li>Sourcing Service (Standard)</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Select Plan</button>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="pricing-card">
+                    <h3>Platinum</h3>
+                    <div class="price">$999<span>/mo</span></div>
+                    <ul style="margin-bottom: 2rem; opacity: 0.8; line-height: 2;">
+                        <li>24/7 Dedicated Manager</li>
+                        <li>Unlimited Video Sessions</li>
+                        <li>First Access to New Drops</li>
+                        <li>Priority Sourcing Service</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%;">Select Plan</button>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div style="margin-top: 6rem;">
+                <h2 class="heading-lg text-center" style="margin-bottom: 3rem;">Frequently Asked Questions</h2>
+                <div class="accordion">
+                    <div class="accordion-item" onclick="toggleAccordion(this)">
+                        <div class="accordion-header">
+                            <span>How do I book a styling session?</span>
+                            <i class="ri-add-line"></i>
+                        </div>
+                        <div class="accordion-content">
+                            You can book a session directly through your dashboard once you have signed up for a
+                            membership. Slots are available 24/7.
+                        </div>
+                    </div>
+                    <div class="accordion-item" onclick="toggleAccordion(this)">
+                        <div class="accordion-header">
+                            <span>Is the sourcing service guaranteed?</span>
+                            <i class="ri-add-line"></i>
+                        </div>
+                        <div class="accordion-content">
+                            While we have an extensive network, availability of rare items depends on the market.
+                            However, we have a 95% success rate.
+                        </div>
+                    </div>
+                    <div class="accordion-item" onclick="toggleAccordion(this)">
+                        <div class="accordion-header">
+                            <span>Can I cancel my membership?</span>
+                            <i class="ri-add-line"></i>
+                        </div>
+                        <div class="accordion-content">
+                            Yes, you can cancel at any time. Your benefits will continue until the end of the current
+                            billing cycle.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <!-- Footer Wave -->
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="display: block;">
+            <path
+                d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+
+        <!-- Floating Back to Top -->
+        <button class="back-to-top" id="backToTop" title="Back to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+
+        <!-- Middle Footer: Main Links & Brand -->
+        <div class="footer-main">
+            <div class="footer-bg-glow"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(200, 169, 126, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(200, 169, 126, 0.05) 0%, transparent 50%); z-index: -1; pointer-events: none;">
+            </div>
+            <div class="footer-bg-text"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); z-index: -1; pointer-events: none; text-transform: uppercase; letter-spacing: 5vw; font-family: var(--font-heading); white-space: nowrap; user-select: none;">
+                ELARA</div>
+            <div class="container footer-grid-new">
+                <div class="footer-brand-new reveal">
+                    <a href="../index.html" class="logo-footer logo">
+                        <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                        ELARA
+                    </a>
+                    <p class="brand-bio">
+                        Curating the world's finest collections. Since 2010, we've defined luxury through the lens of
+                        craftsmanship and soul.
+                    </p>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle-btn" style="--i: 1;"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 2;"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 3;"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 4;"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.1s;">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-nav">
+                        <li><a href="shop.html" class="footer-nav-link">New Arrivals</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">High Jewelry</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">Timeless Timepieces</a></li>
+                        <li><a href="home-essence.html" class="footer-nav-link">The Essence</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.2s;">
+                    <h4 class="footer-title">Experience</h4>
+                    <ul class="footer-nav">
+                        <li><a href="about.html" class="footer-nav-link">Our Heritage</a></li>
+                        <li><a href="services.html" class="footer-nav-link">Concierge Services</a></li>
+                        <li><a href="blog.html" class="footer-nav-link">The Journal</a></li>
+                        <li><a href="contact.html" class="footer-nav-link">Visit Boutique</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-group reveal" style="transition-delay: 0.3s;">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <i class="ri-map-pin-line"></i>
+                            <span>Avenue Montaigne, Paris</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-mail-line"></i>
+                            <span>concierge@elara.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="ri-phone-line"></i>
+                            <span>+33 1 23 45 67 89</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lower Footer: Legal & Copyright -->
+        <div class="footer-bottom-new">
+            <div class="container flex-footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 ELARA. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../src/js/store.js"></script>
+    <script src="../src/js/main.js"></script>
+    <script src="../src/js/services.js"></script>
+    <script>
+        // --- Innovative Hero Interactions ---
+        const detailHero = document.getElementById('serviceDetailHero');
+        const heroDetailImg = document.getElementById('heroDetailImg');
+        const cursorGradient = document.getElementById('cursorGradient');
+
+        if (detailHero) {
+            detailHero.addEventListener('mousemove', (e) => {
+                const rect = detailHero.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                // Cursor gradient follow
+                cursorGradient.style.left = `${x}px`;
+                cursorGradient.style.top = `${y}px`;
+
+                // Subtle background image shift
+                const moveX = (x / rect.width - 0.5) * 30;
+                const moveY = (y / rect.height - 0.5) * 30;
+                heroDetailImg.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
+            });
+
+            // Re-trigger reveal on load
+            setTimeout(() => {
+                detailHero.classList.add('active');
+            }, 100);
+        }
+
+        function toggleAccordion(item) {
+            item.classList.toggle('active');
+            const icon = item.querySelector('.accordion-header i');
+            if (item.classList.contains('active')) {
+                icon.classList.remove('ri-add-line');
+                icon.classList.add('ri-subtract-line');
+            } else {
+                icon.classList.remove('ri-subtract-line');
+                icon.classList.add('ri-add-line');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#F9F295;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    <path d="M50 5L95 50L50 95L5 50L50 5Z" stroke="url(#goldGradient)" stroke-width="1.5" fill="none"/>
+    <path d="M50 20L80 50L50 80L20 50L50 20Z" fill="url(#goldGradient)" opacity="0.8"/>
+    <path d="M50 35L65 50L50 65L35 50L50 35Z" fill="white" opacity="0.9"/>
+</svg>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELARA Intelligence | Compact</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../../src/assets/logo.svg">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+            --dash-bg: #F8F9FB;
+            --accent-gold: #C8A97E;
+            --text-brown: #3A2F2A;
+            --white: #ffffff;
+            --stats-green: #4ADE80;
+            --stats-red: #F87171;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--dash-bg);
+            color: var(--text-brown);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--text-brown);
+            color: var(--white);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        body.collapsed .sidebar {
+            width: var(--sidebar-collapsed-width);
+            padding: 1.5rem 0.5rem;
+        }
+
+        .logo-dash {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .logo-dash span {
+            transition: opacity 0.2s;
+        }
+
+        body.collapsed .logo-dash span {
+            display: none;
+        }
+
+        .logo-dash img {
+            width: 28px;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.7rem 1rem;
+            color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            margin-bottom: 0.4rem;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            min-width: 24px;
+            margin-right: 12px;
+            text-align: center;
+        }
+
+        body.collapsed .nav-item {
+            justify-content: center;
+            padding: 0.7rem;
+        }
+
+        body.collapsed .nav-item i {
+            margin-right: 0;
+        }
+
+        body.collapsed .nav-item span {
+            display: none;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(200, 169, 126, 0.15);
+            color: var(--accent-gold);
+        }
+
+        /* --- Main --- */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 1.5rem 2rem;
+            transition: var(--transition);
+            max-width: 100%;
+        }
+
+        body.collapsed .main-content {
+            margin-left: var(--sidebar-collapsed-width);
+        }
+
+        /* --- Compact Header --- */
+        .header-dash {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-toggle {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .welcome-text h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            font-family: var(--font-heading);
+        }
+
+        .welcome-text p {
+            font-size: 0.75rem;
+            margin: 0;
+            opacity: 0.5;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .tool-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .profile-mini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 4px 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .profile-mini img {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+        }
+
+        .profile-mini span {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- Compact Stats --- */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+            position: relative;
+        }
+
+        .stat-box i {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            opacity: 0.15;
+            font-size: 1.2rem;
+        }
+
+        .stat-box .val {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .stat-box .lbl {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.4;
+        }
+
+        /* --- Compact Layout --- */
+        .grid-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* --- Mini Table --- */
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .mini-table th {
+            text-align: left;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            padding: 0.5rem;
+            opacity: 0.3;
+        }
+
+        .mini-table td {
+            padding: 0.75rem 0.5rem;
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .grid-main {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            body.show-sidebar .sidebar {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="collapsed">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="../../index.html" class="logo-dash">
+            <img src="../../src/assets/logo.svg" alt="ELARA">
+            <span>ELARA</span>
+        </a>
+
+        <div style="flex:1">
+            <a href="#" class="nav-item active"><i class="ri-dashboard-fill"></i> <span>Insights</span></a>
+            <a href="#" class="nav-item"><i class="ri-shopping-bag-fill"></i> <span>Orders</span></a>
+            <a href="#" class="nav-item"><i class="ri-group-fill"></i> <span>Clients</span></a>
+            <a href="#" class="nav-item"><i class="ri-box-3-fill"></i> <span>Vault</span></a>
+            <a href="#" class="nav-item"><i class="ri-pie-chart-fill"></i> <span>Reports</span></a>
+        </div>
+
+        <div class="nav-footer">
+            <a href="../../index.html" class="nav-item" style="color: var(--stats-red);"><i
+                    class="ri-shut-down-line"></i> <span>Exit</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header-dash">
+            <div class="header-left">
+                <div class="btn-toggle" id="toggleCollapse">
+                    <i class="ri-menu-2-line"></i>
+                </div>
+                <div class="welcome-text">
+                    <h1>Intelligence Hub</h1>
+                    <p id="smallDate">Live Feed Active</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="tool-icon"><i class="ri-notification-badge-line"></i></div>
+                <div class="profile-mini">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100" alt="Admin">
+                    <span>Admin</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-strip">
+            <div class="stat-box">
+                <i class="ri-funds-line"></i>
+                <span class="lbl">Revenue</span>
+                <span class="val">$42.8k</span>
+            </div>
+            <div class="stat-box">
+                <i class="ri-shopping-cart-2-line"></i>
+                <span class="lbl">Orders</span>
+                <span class="val">1,240</span>
+            </div>
+            <div class="stat-box">
+                <i class="ri-eye-line"></i>
+                <span class="lbl">Visits</span>
+                <span class="val">8.4k</span>
+            </div>
+            <div class="stat-box">
+                <i class="ri-heart-line"></i>
+                <span class="lbl">Loyalty</span>
+                <span class="val">92%</span>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid-main">
+            <div class="card">
+                <span class="card-title">Velocity Analysis</span>
+                <div style="height: 200px;">
+                    <canvas id="miniChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-title">Live Pipeline</span>
+                <table class="mini-table">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ORD-841</td>
+                            <td><span class="status-dot" style="background:var(--stats-green)"></span>Shipped</td>
+                        </tr>
+                        <tr>
+                            <td>ORD-840</td>
+                            <td><span class="status-dot" style="background:var(--accent-gold)"></span>Pending</td>
+                        </tr>
+                        <tr>
+                            <td>ORD-839</td>
+                            <td><span class="status-dot" style="background:var(--stats-green)"></span>Shipped</td>
+                        </tr>
+                        <tr>
+                            <td>ORD-838</td>
+                            <td><span class="status-dot" style="background:var(--stats-red)"></span>Void</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // --- Toggle logic ---
+        const body = document.body;
+        const btnToggle = document.getElementById('toggleCollapse');
+
+        btnToggle.addEventListener('click', () => {
+            if (window.innerWidth > 768) {
+                body.classList.toggle('collapsed');
+            } else {
+                body.classList.toggle('show-sidebar');
+            }
+        });
+
+        // --- Clock ---
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('smallDate').textContent = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }, 1000);
+
+        // --- Mini Chart ---
+        const ctx = document.getElementById('miniChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+                datasets: [{
+                    data: [30, 45, 25, 60, 40, 70, 95],
+                    borderColor: '#C8A97E',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    fill: true,
+                    backgroundColor: 'rgba(200, 169, 126, 0.05)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                    y: { grid: { color: 'rgba(0,0,0,0.02)' }, ticks: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

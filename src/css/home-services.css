@@ -1,0 +1,198 @@
+/* Innovative Home Services Section - ELARA */
+
+.home-services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.5rem;
+}
+
+.home-services-desc {
+    text-align: right;
+    max-width: 400px;
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+    .home-services-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .home-services-desc {
+        text-align: left;
+        max-width: 100%;
+    }
+}
+
+.home-services-experience {
+    padding: 10rem 0;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.services-interactive-wrapper {
+    display: flex;
+    gap: 1.5rem;
+    height: 600px;
+    margin-top: 4rem;
+}
+
+.service-exp-card {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    cursor: pointer;
+    background: #000;
+}
+
+.service-exp-card:hover {
+    flex: 2.2;
+}
+
+.service-exp-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.service-exp-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.service-exp-card:hover .service-exp-bg img {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.service-exp-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem;
+    z-index: 5;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    height: 60%;
+}
+
+.service-exp-card .service-exp-number {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 1;
+}
+
+.service-exp-card h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    transition: all 0.5s ease;
+    color: var(--white);
+}
+
+.service-exp-description {
+    max-width: 400px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease 0.3s;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.service-exp-card:hover .service-exp-description {
+    opacity: 0.8;
+    transform: translateY(0);
+}
+
+.service-exp-link {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.6s ease 0.4s;
+}
+
+.service-exp-card:hover .service-exp-link {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.service-exp-badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+.service-exp-badge i {
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.service-exp-card:hover .service-exp-badge {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    transform: scale(1.1) rotate(15deg);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .services-interactive-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .service-exp-card {
+        height: 350px;
+    }
+
+    .service-exp-card:hover {
+        flex: 1;
+        /* Disable expansion on mobile */
+    }
+
+    .service-exp-description,
+    .service-exp-link {
+        opacity: 0.8;
+        transform: none;
+    }
+}

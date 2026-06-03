@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELARA Niche | Exclusive Edition</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/style.css">
+    <style>
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4);
+        }
+
+        .hero-2 {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            background: var(--text-brown);
+            padding: 4rem 2rem;
+            color: var(--primary-beige);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 600px;
+        }
+
+        .cta-block {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        .cta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            z-index: -1;
+        }
+
+        .cta-block:hover .cta-bg {
+            transform: scale(1.1);
+        }
+
+        .cta-content {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header header-transparent-light">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="index.html" class="logo">ELARA</a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="pages/about.html" class="nav-link">About</a></li>
+                    <li><a href="pages/services.html" class="nav-link">Services</a></li>
+                    <li><a href="pages/blog.html" class="nav-link">Journal</a></li>
+                    <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="#"><i class="ri-heart-line nav-icon"></i></a>
+                    <a href="auth/login.html"><i class="ri-user-line nav-icon"></i></a>
+                    <a href="#" class="nav-icon">
+                        <i class="ri-shopping-bag-line"></i>
+                        <span class="badge">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Video Hero -->
+    <section class="hero-2">
+        <div class="hero-video-container">
+            <!-- Fallback image since video might not autoplay in all environments without interaction -->
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop"
+                class="hero-video" alt="Luxury Fashion">
+            <!-- <video autoplay muted loop class="hero-video">
+                <source src="assets/video/luxury.mp4" type="video/mp4">
+            </video> -->
+        </div>
+
+        <div class="container" style="z-index: 1;">
+            <p class="text-gold"
+                style="font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1rem;">Niche
+                Collection</p>
+            <h1 class="heading-xl" style="color: var(--white); margin-bottom: 2rem;">Redefine Your Style.</h1>
+            <a href="#" class="btn btn-primary"
+                style="background: var(--white); color: var(--text-brown); border: none;">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stat-grid">
+        <div>
+            <div class="stat-number">15+</div>
+            <p>Years of Excellence</p>
+        </div>
+        <div>
+            <div class="stat-number">50k+</div>
+            <p>Happy Customers</p>
+        </div>
+        <div>
+            <div class="stat-number">100+</div>
+            <p>Brand Partners</p>
+        </div>
+        <div>
+            <div class="stat-number">24/7</div>
+            <p>Premium Support</p>
+        </div>
+    </section>
+
+    <!-- CTA Blocks -->
+    <section class="cta-section">
+        <div class="cta-block">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1000&auto=format&fit=crop"
+                class="cta-bg" alt="Women Fashion">
+            <div class="cta-content">
+                <h2 class="heading-lg" style="color: var(--white); font-size: 2.5rem;">For Her</h2>
+                <a href="#" class="btn btn-outline"
+                    style="border-color: var(--white); color: var(--white); margin-top: 1rem;">Shop Women</a>
+            </div>
+        </div>
+        <div class="cta-block">
+            <img src="https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=1000&auto=format&fit=crop"
+                class="cta-bg" alt="Men Fashion">
+            <div class="cta-content">
+                <h2 class="heading-lg" style="color: var(--white); font-size: 2.5rem;">For Him</h2>
+                <a href="#" class="btn btn-outline"
+                    style="border-color: var(--white); color: var(--white); margin-top: 1rem;">Shop Men</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="display: block;">
+            <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path>
+        </svg>
+        <button class="back-to-top" id="backToTop" title="Back to Top"><i class="ri-arrow-up-line"></i></button>
+        <div class="footer-main">
+            <div class="footer-bg-glow" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(200, 169, 126, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(200, 169, 126, 0.05) 0%, transparent 50%); z-index: -1; pointer-events: none;"></div>
+            <div class="footer-bg-text" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); z-index: -1; pointer-events: none; text-transform: uppercase; letter-spacing: 5vw; font-family: var(--font-heading); white-space: nowrap; user-select: none;">ELARA</div>
+            <div class="container footer-grid-new">
+                <div class="footer-brand-new reveal">
+                    <a href="index.html" class="logo-footer logo"><img src="src/assets/logo.svg" alt="ELARA Logo" class="logo-img">ELARA</a>
+                    <p class="brand-bio">Curating the world's finest collections. Since 2010, we've defined luxury through the lens of craftsmanship and soul.</p>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle-btn" style="--i: 1;"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 2;"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 3;"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 4;"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.1s;">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-nav">
+                        <li><a href="pages/shop.html" class="footer-nav-link">New Arrivals</a></li>
+                        <li><a href="pages/shop.html" class="footer-nav-link">High Jewelry</a></li>
+                        <li><a href="pages/shop.html" class="footer-nav-link">Timeless Timepieces</a></li>
+                        <li><a href="pages/home-essence.html" class="footer-nav-link">The Essence</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.2s;">
+                    <h4 class="footer-title">Experience</h4>
+                    <ul class="footer-nav">
+                        <li><a href="pages/about.html" class="footer-nav-link">Our Heritage</a></li>
+                        <li><a href="pages/services.html" class="footer-nav-link">Concierge Services</a></li>
+                        <li><a href="pages/blog.html" class="footer-nav-link">The Journal</a></li>
+                        <li><a href="pages/contact.html" class="footer-nav-link">Visit Boutique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.3s;">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item"><i class="ri-map-pin-line"></i><span>Avenue Montaigne, Paris</span></div>
+                        <div class="contact-item"><i class="ri-mail-line"></i><span>concierge@elara.com</span></div>
+                        <div class="contact-item"><i class="ri-phone-line"></i><span>+33 1 23 45 67 89</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-new">
+            <div class="container flex-footer-bottom">
+                <div class="copyright"><p>&copy; 2026 ELARA. All Rights Reserved.</p></div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/js/store.js"></script>
+    <script src="src/js/main.js"></script>
+</body>
+
+</html>

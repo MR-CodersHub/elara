@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELARA | Join the ELARA Club</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Create your private ELARA account and experience the finest luxury fashion collection.">
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/logo.svg">
+    <style>
+        :root {
+            --primary-gold: #C8A97E;
+            --deep-charcoal: #1A1A1A;
+            --warm-cream: #F8F5F2;
+            --glass-white: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #3A2F2A;
+            --transition-premium: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        [data-theme="dark"] {
+            --warm-cream: #0F0F0F;
+            --text-main: #F8F5F2;
+            --glass-white: rgba(26, 26, 26, 0.85);
+            --glass-border: rgba(200, 169, 126, 0.2);
+            --glass-bg-blur: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--warm-cream);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            transition: var(--transition-premium);
+            perspective: 1000px;
+            padding: 2rem 0;
+        }
+
+        /* --- Full Screen Background --- */
+        .page-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat;
+            filter: brightness(0.6) grayscale(20%);
+            transition: transform 10s linear;
+        }
+
+        .page-bg.zoomed {
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.8) 0%,
+                    rgba(200, 169, 126, 0.1) 50%,
+                    rgba(26, 26, 26, 0.8) 100%);
+            animation: gradientShift 15s ease infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 0.9;
+            }
+        }
+
+        /* --- Floating Card --- */
+        .auth-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+            background: var(--glass-white);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: cardEntrance 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            transition: var(--transition-premium);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 5px;
+            transition: var(--transition-premium);
+        }
+
+        .logo-text:hover {
+            color: var(--primary-gold);
+            letter-spacing: 8px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            margin-bottom: 0.3rem;
+            color: var(--text-main);
+        }
+
+        .auth-header p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Grid Layout --- */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        /* --- Form Elements --- */
+        .form-group {
+            position: relative;
+            margin-bottom: 1.1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.7rem 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition-premium);
+        }
+
+        [data-theme="dark"] .input-field {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .input-label {
+            position: absolute;
+            top: 0.7rem;
+            left: 0;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: var(--transition-premium);
+        }
+
+        .input-field:focus~.input-label,
+        .input-field:not(:placeholder-shown)~.input-label {
+            top: -12px;
+            font-size: 0.7rem;
+            color: var(--primary-gold);
+            opacity: 1;
+        }
+
+        .input-underline {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition-premium);
+            transform: translateX(-50%);
+        }
+
+        .input-field:focus~.input-underline {
+            width: 100%;
+            box-shadow: 0 0 10px var(--primary-gold);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 0;
+            top: 0.7rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: var(--transition-premium);
+        }
+
+        .toggle-password:hover {
+            opacity: 1;
+            color: var(--primary-gold);
+        }
+
+        /* --- Password Strength --- */
+        .strength-meter {
+            height: 2px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            margin-top: 0.3rem;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0;
+            transition: var(--transition-premium);
+        }
+
+        /* --- Success/Error State (Live Match) --- */
+        .match-badge {
+            position: absolute;
+            right: 0;
+            top: -12px;
+            font-size: 0.65rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+            color: var(--primary-gold);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* --- Caps Lock Warning --- */
+        .caps-warning {
+            color: #d94343;
+            font-size: 0.65rem;
+            margin-top: 0.3rem;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- Submit Button --- */
+        .submit-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--deep-charcoal);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition-premium);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            margin-top: 0.5rem;
+        }
+
+        [data-theme="dark"] .submit-btn {
+            background: var(--primary-gold);
+            color: var(--deep-charcoal);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .loader {
+            display: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid white;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Social Logins --- */
+        .social-logins {
+            margin-top: 1.2rem;
+            text-align: center;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+            font-size: 0.7rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--text-main);
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-premium);
+            background: white;
+            color: var(--deep-charcoal);
+            font-size: 1rem;
+        }
+
+        [data-theme="dark"] .social-btn {
+            background: #2a2a2a;
+            color: white;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(200, 169, 126, 0.2);
+        }
+
+        /* --- Footer --- */
+        .auth-footer {
+            margin-top: 1.2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .auth-footer a {
+            color: var(--text-main);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-premium);
+        }
+
+        .auth-footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* --- Top Actions --- */
+        .top-actions {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--glass-white);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-premium);
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .action-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+            color: var(--primary-gold);
+            box-shadow: 0 0 20px rgba(200, 169, 126, 0.4);
+        }
+
+        .action-icon::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            padding: 5px 10px;
+            background: var(--deep-charcoal);
+            color: white;
+            font-size: 0.7rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-premium);
+        }
+
+        .action-icon:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* --- Error Messages --- */
+        .error-message {
+            color: #d94343;
+            font-size: 0.75rem;
+            margin-top: 0.2rem;
+            display: none;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* --- Success Overlay --- */
+        #successOverlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--glass-white);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .check-circle {
+            font-size: 5rem;
+            color: var(--primary-gold);
+            animation: scaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <!-- Top Actions -->
+    <div class="top-actions">
+        <a href="../index.html" class="action-icon" data-tooltip="Back to Home" aria-label="Home">
+            <i class="ri-home-line"></i>
+        </a>
+        <div class="action-icon" id="themeToggle" data-tooltip="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="ri-moon-line"></i>
+        </div>
+    </div>
+
+    <!-- Background -->
+    <div class="page-bg" id="pageBg">
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- Signup Container -->
+    <div class="auth-card" id="signupCard">
+        <a href="../index.html" class="brand-logo">
+            <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+            <span class="logo-text">ELARA</span>
+        </a>
+
+        <div class="auth-header">
+            <h1>Join the ELARA Club</h1>
+            <p>Create your private luxury account</p>
+        </div>
+
+        <form id="signupForm" novalidate>
+            <!-- Name & Phone Row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <input type="text" id="fullname" class="input-field" placeholder=" " required autocomplete="name">
+                    <label for="fullname" class="input-label">Full Name</label>
+                    <div class="input-underline"></div>
+                    <div class="error-message" id="nameError">Full name required.</div>
+                </div>
+
+                <div class="form-group">
+                    <input type="tel" id="phone" class="input-field" placeholder=" " required autocomplete="tel">
+                    <label for="phone" class="input-label">Phone (Optional)</label>
+                    <div class="input-underline"></div>
+                </div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+                <input type="email" id="email" class="input-field" placeholder=" " required autocomplete="email">
+                <label for="email" class="input-label">Email Address</label>
+                <div class="input-underline"></div>
+                <div class="error-message" id="emailError">Please enter a valid luxury email.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <input type="password" id="password" class="input-field" placeholder=" " required
+                    autocomplete="new-password">
+                <label for="password" class="input-label">Password</label>
+                <div class="input-underline"></div>
+                <i class="ri-eye-line toggle-password" id="togglePassword"></i>
+                <div class="strength-meter" id="strengthMeter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="caps-warning" id="capsWarning">
+                    <i class="ri-error-warning-line"></i> Caps Lock is ON
+                </div>
+                <div class="error-message" id="passwordError">Min 8 chars, 1 uppercase, 1 number.</div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <input type="password" id="confirmPassword" class="input-field" placeholder=" " required
+                    autocomplete="new-password">
+                <label for="confirmPassword" class="input-label">Confirm Password</label>
+                <div class="input-underline"></div>
+                <div class="match-badge" id="matchBadge">
+                    <i class="ri-checkbox-circle-line"></i> Matched
+                </div>
+                <div class="error-message" id="confirmError">Passwords do not match.</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnText">Sign Up</span>
+                <div class="loader" id="btnLoader"></div>
+            </button>
+        </form>
+
+        <!-- Social Signup -->
+        <div class="social-logins">
+            <div class="divider">Or join with</div>
+            <div class="social-buttons">
+                <div class="social-btn" title="Sign up with Google" aria-label="Google">
+                    <i class="ri-google-fill"></i>
+                </div>
+                <div class="social-btn" title="Sign up with Apple" aria-label="Apple">
+                    <i class="ri-apple-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="successOverlay">
+        <i class="ri-checkbox-circle-fill check-circle"></i>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-top: 1.5rem;">Welcome to ELARA</h2>
+        <p style="opacity: 0.7; margin-top: 1rem;">Your private access is ready.</p>
+    </div>
+
+    <script>
+        // --- DOM Elements ---
+        const signupForm = document.getElementById('signupForm');
+        const fullname = document.getElementById('fullname');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const togglePassword = document.getElementById('togglePassword');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+        const strengthMeter = document.getElementById('strengthMeter');
+        const strengthBar = document.getElementById('strengthBar');
+        const capsWarning = document.getElementById('capsWarning');
+        const matchBadge = document.getElementById('matchBadge');
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const pageBg = document.getElementById('pageBg');
+        const successOverlay = document.getElementById('successOverlay');
+        const signupCard = document.getElementById('signupCard');
+
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => pageBg.classList.add('zoomed'), 100);
+        });
+
+        // --- Theme Toggle ---
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            themeToggle.querySelector('i').className = newTheme === 'light' ? 'ri-moon-line' : 'ri-sun-line';
+            themeToggle.setAttribute('data-tooltip', newTheme === 'light' ? 'Toggle Dark Mode' : 'Toggle Light Mode');
+        });
+
+        // --- Mouse Parallax & Tilt ---
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+
+            // Move background 
+            pageBg.style.transform = `scale(1.1) translate(${mouseX * 20}px, ${mouseY * 20}px)`;
+
+            // Tilt card 
+            const rotateX = mouseY * -8;
+            const rotateY = mouseX * 8;
+            signupCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        // --- Password Visibility ---
+        togglePassword.addEventListener('click', () => {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            togglePassword.className = type === 'password' ? 'ri-eye-line toggle-password' : 'ri-eye-off-line toggle-password';
+        });
+
+        // --- Validation & Strength ---
+        password.addEventListener('input', (e) => {
+            document.getElementById('passwordError').style.display = 'none';
+            checkPasswordStrength(e.target.value);
+            checkMatch();
+        });
+
+        confirmPassword.addEventListener('input', () => {
+            document.getElementById('confirmError').style.display = 'none';
+            checkMatch();
+        });
+
+        function checkPasswordStrength(val) {
+            if (val.length > 0) {
+                strengthMeter.style.display = 'block';
+                let s = 0;
+                if (val.length >= 8) s += 33;
+                if (val.match(/[A-Z]/)) s += 33;
+                if (val.match(/[0-9]/) || val.match(/[^A-Za-z0-9]/)) s += 34;
+                strengthBar.style.width = s + '%';
+                strengthBar.style.background = s <= 33 ? '#d94343' : (s <= 66 ? '#d9a343' : '#C8A97E');
+            } else {
+                strengthMeter.style.display = 'none';
+            }
+        }
+
+        function checkMatch() {
+            if (confirmPassword.value.length > 0 && confirmPassword.value === password.value) {
+                matchBadge.style.display = 'block';
+            } else {
+                matchBadge.style.display = 'none';
+            }
+        }
+
+        // --- Caps Lock ---
+        password.addEventListener('keydown', (e) => {
+            if (e.getModifierState('CapsLock')) capsWarning.style.display = 'flex';
+            else capsWarning.style.display = 'none';
+        });
+
+        // --- Form Submission ---
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            let valid = true;
+            if (!fullname.value) { document.getElementById('nameError').style.display = 'block'; valid = false; }
+            if (!validateEmail(email.value)) { document.getElementById('emailError').style.display = 'block'; valid = false; }
+            if (password.value.length < 8 || !password.value.match(/[A-Z]/) || !password.value.match(/[0-9]/)) {
+                document.getElementById('passwordError').style.display = 'block';
+                valid = false;
+            }
+            if (confirmPassword.value !== password.value) {
+                document.getElementById('confirmError').style.display = 'block';
+                valid = false;
+            }
+
+            if (!valid) {
+                signupCard.style.animation = 'shake 0.4s ease';
+                setTimeout(() => signupCard.style.animation = '', 400);
+                return;
+            }
+
+            // Loading
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+
+            // Simulate API
+            await new Promise(r => setTimeout(r, 2000));
+
+            // Store (Simulated DB)
+            localStorage.setItem('elara_user', JSON.stringify({ name: fullname.value, email: email.value }));
+
+            // Success
+            successOverlay.style.display = 'flex';
+            setTimeout(() => {
+                successOverlay.style.opacity = '1';
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            }, 50);
+        });
+
+        function validateEmail(e) {
+            return String(e).toLowerCase().match(/^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/);
+        }
+    </script>
+</body>
+
+</html>

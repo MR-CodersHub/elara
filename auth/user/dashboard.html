@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | ELARA</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../src/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../../src/assets/logo.svg">
+    <style>
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .user-sidebar {
+            width: 250px;
+            padding: 2rem;
+            background: var(--bg-cream);
+            border-right: 1px solid #ddd;
+        }
+
+        .user-main {
+            flex: 1;
+            padding: 3rem;
+        }
+
+        .tab-link {
+            display: block;
+            padding: 1rem;
+            color: var(--text-brown);
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .tab-link.active,
+        .tab-link:hover {
+            background: var(--text-brown);
+            color: var(--white);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .order-card {
+            border: 1px solid #eee;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Consistent) -->
+    <header class="header" id="header" style="background: rgba(58, 47, 42, 0.9);">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="../../index.html" class="logo" style="color: white;">
+                    <img src="../../src/assets/logo.svg" alt="ELARA Logo" class="logo-img"
+                        style="filter: brightness(0) invert(1);">
+                    ELARA
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../../index.html" class="nav-link" style="color: white;">Home</a></li>
+                    <li><a href="../../pages/about.html" class="nav-link" style="color: white;">About</a></li>
+                    <li><a href="../../pages/services.html" class="nav-link" style="color: white;">Services</a></li>
+                    <li><a href="../../pages/blog.html" class="nav-link" style="color: white;">Journal</a></li>
+                    <li><a href="../../pages/contact.html" class="nav-link" style="color: white;">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="#"><i class="ri-heart-line nav-icon" style="color: white;"></i></a>
+                    <a href="../login.html"><i class="ri-logout-box-r-line nav-icon" style="color: white;"></i></a>
+                    <a href="#" class="nav-icon" style="color: white;">
+                        <i class="ri-shopping-bag-line"></i>
+                        <span class="badge">2</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="user-sidebar">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div
+                    style="width: 80px; height: 80px; background: #ddd; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <h3 style="font-size: 1.2rem;">Hello, Sarah</h3>
+                <p style="font-size: 0.9rem; opacity: 0.6;">Member since 2024</p>
+            </div>
+
+            <div class="tab-link active" onclick="openTab(event, 'orders')"><i class="ri-shopping-bag-3-line"></i> My
+                Orders</div>
+            <div class="tab-link" onclick="openTab(event, 'wishlist')"><i class="ri-heart-line"></i> Wishlist</div>
+            <div class="tab-link" onclick="openTab(event, 'profile')"><i class="ri-user-settings-line"></i> Profile
+                Settings</div>
+        </div>
+
+        <!-- content -->
+        <div class="user-main">
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content active">
+                <h2 class="heading-lg" style="font-size: 2rem; margin-bottom: 2rem;">Order History</h2>
+
+                <div class="order-card">
+                    <div>
+                        <h4 style="margin-bottom: 0.2rem;">Order #12345</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.6;">Placed on Feb 18, 2026</p>
+                    </div>
+                    <div>
+                        <span style="display: block; font-weight: 600;">$210.00</span>
+                        <span style="font-size: 0.8rem; color: green;">Delivered</span>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">View
+                        Details</button>
+                </div>
+
+                <div class="order-card">
+                    <div>
+                        <h4 style="margin-bottom: 0.2rem;">Order #12340</h4>
+                        <p style="font-size: 0.9rem; opacity: 0.6;">Placed on Jan 10, 2026</p>
+                    </div>
+                    <div>
+                        <span style="display: block; font-weight: 600;">$85.00</span>
+                        <span style="font-size: 0.8rem; color: green;">Delivered</span>
+                    </div>
+                    <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">View
+                        Details</button>
+                </div>
+            </div>
+
+            <!-- Wishlist Tab -->
+            <div id="wishlist" class="tab-content">
+                <h2 class="heading-lg" style="font-size: 2rem; margin-bottom: 2rem;">My Wishlist</h2>
+                <div class="wishlist-grid">
+                    <div class="product-card">
+                        <div
+                            style="height: 250px; background: #eee; margin-bottom: 1rem; border-radius: 10px; overflow: hidden;">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=400&auto=format&fit=crop"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h4>Radiance Serum</h4>
+                        <p class="text-gold">$85.00</p>
+                        <button class="btn btn-primary"
+                            style="width: 100%; margin-top: 1rem; font-size: 0.9rem; padding: 0.5rem;">Add to
+                            Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div id="profile" class="tab-content">
+                <h2 class="heading-lg" style="font-size: 2rem; margin-bottom: 2rem;">Account Settings</h2>
+                <form style="max-width: 500px;">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Full Name</label>
+                        <input type="text" value="Sarah Jones"
+                            style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Email</label>
+                        <input type="email" value="sarah@example.com"
+                            style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">New Password</label>
+                        <input type="password" placeholder="Leave blank to keep current"
+                            style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <button class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="../../src/js/store.js"></script>
+    <script src="../../src/js/main.js"></script>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+
+            // Trigger reflow for animation
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10);
+        }
+    </script>
+</body>
+
+</html>

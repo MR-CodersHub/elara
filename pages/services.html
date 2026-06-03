@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Services | ELARA Luxury Experience</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Style CSS -->
+    <link rel="stylesheet" href="../src/css/style.css">
+    <!-- Services Specific CSS -->
+    <link rel="stylesheet" href="../src/css/services.css">
+    <link rel="icon" type="image/svg+xml" href="../src/assets/logo.svg">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header header-transparent-light" id="header">
+        <div class="container">
+            <nav class="nav-wrapper">
+                <a href="../index.html" class="logo">
+                    <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                    ELARA
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="home-essence.html" class="nav-link">Essence</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link active">Services</a></li>
+                    <li><a href="shop.html" class="nav-link">Shop</a></li>
+                    <li><a href="blog.html" class="nav-link">Journal</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="wishlist.html" class="nav-icon-wrapper wishlist-icon-container">
+                        <i class="ri-heart-line nav-icon"></i>
+                        <span class="badge wishlist-badge">0</span>
+                    </a>
+                    <div class="nav-icon-wrapper profile-dropdown">
+                        <i class="ri-user-line nav-icon"></i>
+                        <div class="dropdown-menu">
+                            <a href="../auth/login.html" class="dropdown-item">
+                                <i class="ri-login-circle-line"></i>
+                                <span>Login</span>
+                            </a>
+                            <a href="../auth/signup.html" class="dropdown-item">
+                                <i class="ri-user-add-line"></i>
+                                <span>Sign Up</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="../auth/user/dashboard.html" class="dropdown-item">
+                                <i class="ri-dashboard-line"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="cart.html" class="nav-icon-wrapper cart-icon-container">
+                        <i class="ri-shopping-bag-line nav-icon"></i>
+                        <span class="badge cart-badge">0</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  1. CINEMATIC HERO (Essence Style)         -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section class="essence-hero" id="services-hero">
+        <div class="essence-hero-bg">
+            <img src="../assets/img/about.jpg"
+                alt="ELARA Services" id="heroBgImg">
+        </div>
+
+        <div class="essence-hero-content" id="servicesHeroContent">
+            <p
+                style="font-size:0.75rem;letter-spacing:5px;text-transform:uppercase;color:var(--accent-gold);margin-bottom:1.2rem;opacity:0;animation:fadeUp 1s ease forwards 0.3s;">
+                Our Expertise
+            </p>
+            <h1 class="essence-title" style="color:var(--white);opacity:0;animation:fadeUp 1.2s ease forwards 0.6s;">
+                Crafting Premium<br><em>Experiences</em>
+            </h1>
+            <p
+                style="color:rgba(255,255,255,0.6);font-size:1rem;max-width:450px;margin:1.8rem auto 0;line-height:1.65;opacity:0;animation:fadeUp 1.2s ease forwards 1s;">
+                Beyond the product, we provide a lifestyle. Our dedicated concierge and bespoke services ensure that
+                every interaction with ELARA is nothing short of extraordinary.
+            </p>
+            <div style="margin-top: 2.5rem; opacity:0; animation:fadeUp 1.2s ease forwards 1.3s;">
+                <a href="#service-timeline" class="btn btn-primary"
+                    style="background: var(--white); color: var(--text-brown); border-color: var(--white);">Discover
+                    More</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- (B) Service Story Timeline (Innovative Layout) -->
+    <section class="service-timeline" id="service-timeline">
+        <div class="container">
+            <!-- Block 1 -->
+            <div class="timeline-block reveal">
+                <div class="timeline-image-container">
+                    <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?q=80&w=1200&auto=format&fit=crop"
+                        alt="Global Concierge" class="timeline-img">
+                </div>
+                <div class="timeline-content">
+                    <span class="story-eyebrow">Service 01</span>
+                    <h2 class="heading-lg">Global Concierge</h2>
+                    <p class="premium-text">
+                        Experience world-class assistance no matter where you are. Our multilingual concierge team is
+                        available 24/7 to cater to your every need, from private viewings to global logistics.
+                    </p>
+                    <ul class="service-feature-list">
+                        <li><i class="ri-check-line"></i> 24/7 Global Support</li>
+                        <li><i class="ri-check-line"></i> Private Personal Shoppers</li>
+                        <li><i class="ri-check-line"></i> Multilingual Assistance</li>
+                    </ul>
+                    <a href="global-concierge.html" class="btn btn-outline">Explore Service</a>
+                </div>
+            </div>
+
+            <!-- Block 2 -->
+            <div class="timeline-block reveal">
+                <div class="timeline-image-container">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop"
+                        alt="Bespoke Curation" class="timeline-img">
+                </div>
+                <div class="timeline-content">
+                    <span class="story-eyebrow">Service 02</span>
+                    <h2 class="heading-lg">Bespoke Curation</h2>
+                    <p class="premium-text">
+                        Our experts curate exclusive collections tailored to your individual style and preferences. We
+                        bring the world's finest craftsmanship directly to your doorstep with a personalized touch.
+                    </p>
+                    <ul class="service-feature-list">
+                        <li><i class="ri-check-line"></i> Tailored Style Profiles</li>
+                        <li><i class="ri-check-line"></i> Home Presentation</li>
+                        <li><i class="ri-check-line"></i> Limited Edition Access</li>
+                    </ul>
+                    <a href="bespoke-curation.html" class="btn btn-outline">Explore Service</a>
+                </div>
+            </div>
+
+            <!-- Block 3 -->
+            <div class="timeline-block reveal">
+                <div class="timeline-image-container">
+                    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"
+                        alt="VIP Experiences" class="timeline-img">
+                </div>
+                <div class="timeline-content">
+                    <span class="story-eyebrow">Service 03</span>
+                    <h2 class="heading-lg">The VIP Circle</h2>
+                    <p class="premium-text">
+                        Join an elite community of connoisseurs. Members of our VIP Circle receive prioritized access to
+                        secret invitations, gala events, and previews of our future heritage collections.
+                    </p>
+                    <ul class="service-feature-list">
+                        <li><i class="ri-check-line"></i> Secret Event Invitations</li>
+                        <li><i class="ri-check-line"></i> Priority Allocation</li>
+                        <li><i class="ri-check-line"></i> Private Gala Access</li>
+                    </ul>
+                    <a href="vip-circle.html" class="btn btn-outline">Explore Service</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (C) Premium Service Cards (Interactive UI) -->
+    <section class="service-cards-section">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 5rem;">
+                <span class="story-eyebrow">Our Offerings</span>
+                <h2 class="heading-lg">Refined Essentials</h2>
+            </div>
+            <div class="service-card-grid">
+                <!-- Card 1 -->
+                <div class="service-glass-card reveal">
+                    <div class="service-card-inner">
+                        <i class="ri-vip-diamond-line service-card-icon"></i>
+                        <h3>VIP Access</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">Early access to new collections and exclusive
+                            invite-only events.</p>
+                        <a href="vip-access.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-card-inner">
+                        <i class="ri-gift-line service-card-icon"></i>
+                        <h3>Gift Curation</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">Expertly curated gift boxes for your loved ones,
+                            wrapped to perfection.</p>
+                        <a href="gift-curation.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-card-inner">
+                        <i class="ri-truck-line service-card-icon"></i>
+                        <h3>Express Delivery</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">Same-day delivery in select cities and express
+                            shipping worldwide.</p>
+                        <a href="express-delivery.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="service-glass-card reveal">
+                    <div class="service-card-inner">
+                        <i class="ri-shield-check-line service-card-icon"></i>
+                        <h3>Verified Authenticity</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">Every item is verified by our experts to ensure
+                            100% authenticity.</p>
+                        <a href="verified-authenticity.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="service-glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="service-card-inner">
+                        <i class="ri-earth-line service-card-icon"></i>
+                        <h3>Eco-Conscious</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">Committed to ethical practices and
+                            environmentally friendly materials.</p>
+                        <a href="eco-conscious.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="service-glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="service-card-inner">
+                        <i class="ri-customer-service-2-line service-card-icon"></i>
+                        <h3>Private Advisory</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1.5rem;">One-on-one consultations with our luxury
+                            branding experts.</p>
+                        <a href="private-advisory.html" class="text-gold">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (D) Process Section (Luxury Step Flow) -->
+    <section class="service-process reveal">
+        <div class="container">
+            <div class="text-center">
+                <span class="story-eyebrow" style="color: var(--accent-gold)">The Experience</span>
+                <h2 class="heading-lg" style="color: white">Our Journey Together</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-line">
+                    <div class="process-line-progress"></div>
+                </div>
+
+                <div class="process-step" style="--step-index: 1;">
+                    <div class="step-number">01</div>
+                    <h4>Consultation</h4>
+                    <p>Understanding your distinct aesthetic and needs.</p>
+                </div>
+
+                <div class="process-step" style="--step-index: 2;">
+                    <div class="step-number">02</div>
+                    <h4>Personalization</h4>
+                    <p>Tailoring our global offerings to your preference.</p>
+                </div>
+
+                <div class="process-step" style="--step-index: 3;">
+                    <div class="step-number">03</div>
+                    <h4>Crafting</h4>
+                    <p>Executing with meticulous attention to detail.</p>
+                </div>
+
+                <div class="process-step" style="--step-index: 4;">
+                    <div class="step-number">04</div>
+                    <h4>Delivery</h4>
+                    <p>An immersive final presentation at your door.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (E) Trust / Experience Counter (Reuse Theme Style) -->
+    <section class="services-stats reveal">
+        <div class="container">
+            <div class="stats-grid"
+                style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4rem; text-align: center;">
+                <div class="stat-item">
+                    <h2 data-count="15000">0</h2>
+                    <p class="stat-label">Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-count="120">0</h2>
+                    <p class="stat-label">Countries Reached</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-count="45">0</h2>
+                    <p class="stat-label">Awards Won</p>
+                </div>
+                <div class="stat-item">
+                    <h2 data-count="300">0</h2>
+                    <p class="stat-label">Luxury Partners</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- (F) Call-To-Action (Luxury Contact Block) -->
+    <section class="services-cta">
+        <div class="container">
+            <div class="cta-glass-card reveal">
+                <span class="story-eyebrow">Contact Concierge</span>
+                <h2 class="heading-lg">Experience the ELARA Lifestyle</h2>
+                <p>Are you ready to elevate your world? Our dedicated team is waiting to curate your next extraordinary
+                    moment.</p>
+                <a href="contact.html" class="btn btn-primary">Begin Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <!-- Footer Wave -->
+        <svg class="footer-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" style="display: block;">
+            <path
+                d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+            </path>
+        </svg>
+        <button class="back-to-top" id="backToTop" title="Back to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+        <div class="footer-main">
+            <div class="footer-bg-glow"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 30%, rgba(200, 169, 126, 0.05) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(200, 169, 126, 0.05) 0%, transparent 50%); z-index: -1; pointer-events: none;">
+            </div>
+            <div class="footer-bg-text"
+                style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; color: rgba(255, 255, 255, 0.02); z-index: -1; pointer-events: none; text-transform: uppercase; letter-spacing: 5vw; font-family: var(--font-heading); white-space: nowrap; user-select: none;">
+                ELARA</div>
+            <div class="container footer-grid-new">
+                <div class="footer-brand-new reveal">
+                    <a href="../index.html" class="logo-footer logo">
+                        <img src="../src/assets/logo.svg" alt="ELARA Logo" class="logo-img">
+                        ELARA
+                    </a>
+                    <p class="brand-bio">Curating the world's finest collections. Since 2010, we've defined luxury
+                        through the lens of craftsmanship and soul.</p>
+                    <div class="social-circles">
+                        <a href="#" class="social-circle-btn" style="--i: 1;"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 2;"><i class="ri-twitter-x-line"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 3;"><i class="ri-facebook-fill"></i></a>
+                        <a href="#" class="social-circle-btn" style="--i: 4;"><i class="ri-pinterest-line"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.1s;">
+                    <h4 class="footer-title">Collections</h4>
+                    <ul class="footer-nav">
+                        <li><a href="shop.html" class="footer-nav-link">New Arrivals</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">High Jewelry</a></li>
+                        <li><a href="shop.html" class="footer-nav-link">Timeless Timepieces</a></li>
+                        <li><a href="home-essence.html" class="footer-nav-link">The Essence</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.2s;">
+                    <h4 class="footer-title">Experience</h4>
+                    <ul class="footer-nav">
+                        <li><a href="about.html" class="footer-nav-link">Our Heritage</a></li>
+                        <li><a href="services.html" class="footer-nav-link">Concierge Services</a></li>
+                        <li><a href="blog.html" class="footer-nav-link">The Journal</a></li>
+                        <li><a href="contact.html" class="footer-nav-link">Visit Boutique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group reveal" style="transition-delay: 0.3s;">
+                    <h4 class="footer-title">Contact</h4>
+                    <div class="footer-contact-info">
+                        <div class="contact-item"><i class="ri-map-pin-line"></i><span>Avenue Montaigne, Paris</span>
+                        </div>
+                        <div class="contact-item"><i class="ri-mail-line"></i><span>concierge@elara.com</span></div>
+                        <div class="contact-item"><i class="ri-phone-line"></i><span>+33 1 23 45 67 89</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom-new">
+            <div class="container flex-footer-bottom">
+                <div class="copyright">
+                    <p>&copy; 2026 ELARA. All Rights Reserved.</p>
+                </div>
+                <div class="footer-legal-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../src/js/store.js"></script>
+    <script src="../src/js/main.js"></script>
+    <script src="../src/js/services.js"></script>
+</body>
+
+</html>
